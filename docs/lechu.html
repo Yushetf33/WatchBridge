@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WatchBridge — Descuento para la comunidad de Lechu</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="WatchBridge con descuento para la comunidad de Lechu: reproductor IPTV con eventos deportivos, películas del día, búsqueda por voz y recomendaciones en Google TV, Android TV y móvil.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #14120D; color: #F2EDE0;
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 28px 20px 56px;
+    line-height: 1.5;
+  }
+  h1, h2 { margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  a { color: #FFD84D; text-decoration: none; }
+  a:hover { color: #FFE48A; }
+  :focus-visible { outline: 2px solid #FFD84D; outline-offset: 2px; }
+  .wrap { max-width: 600px; margin: 0 auto; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #F2EDE0; margin-bottom: 36px; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px;
+    border: 1px solid #2E2A20; border-radius: 2px; background: #1B1913;
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #B5AE9C;
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4CD964; flex: none; }
+
+  h1 { font-size: clamp(34px, 8vw, 48px); line-height: 1.05; font-weight: 800; margin-top: 18px; }
+  h1 em { font-style: normal; color: #FFD84D; }
+  .lead { color: #B5AE9C; font-size: 17px; margin-top: 16px; }
+
+  .card { border: 1px solid #2E2A20; border-radius: 3px; background: #1B1913; padding: 26px 24px; margin-top: 28px; }
+  .cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 3px;
+    background: #FFD84D; color: #14120D; font-weight: 700; font-size: 17px; padding: 16px 24px;
+    transition: background .15s ease; text-align: center;
+  }
+  .cta:hover { background: #FFE48A; color: #14120D; }
+  .small { font-size: 13px; color: #8C8573; margin-top: 12px; text-align: center; }
+
+  .code-row { display: flex; gap: 10px; margin-top: 18px; align-items: stretch; }
+  .code {
+    flex: 1; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 20px; font-weight: 600; letter-spacing: 0.05em;
+    border: 1px dashed #5A4420; border-radius: 3px; background: #14120D; color: #F2EDE0; padding: 12px;
+  }
+  .copy {
+    border: 1px solid #2E2A20; border-radius: 3px; background: #14120D; color: #B5AE9C; font: inherit; font-size: 14px;
+    padding: 0 18px; cursor: pointer;
+  }
+  .copy:hover { color: #F2EDE0; border-color: #8C8573; }
+
+  h2 { font-size: 22px; font-weight: 700; margin-top: 40px; }
+  ol, ul { margin: 14px 0 0; padding-left: 22px; color: #D9D3C3; }
+  li { margin-top: 8px; }
+  li b { color: #F2EDE0; }
+
+  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .store {
+    display: block; text-align: center; border: 1px solid #2E2A20; border-radius: 3px; background: #1B1913;
+    color: #F2EDE0; padding: 14px 10px; font-weight: 600; font-size: 15px;
+  }
+  .store:hover { border-color: #8C8573; color: #F2EDE0; }
+  .store span { display: block; font-weight: 400; font-size: 12px; color: #8C8573; margin-top: 2px; }
+
+  .note { margin-top: 36px; padding: 16px 18px; border-left: 3px solid #5A4420; background: #1B1913; color: #B5AE9C; font-size: 14px; }
+  footer { text-align: center; margin-top: 44px; color: #8C8573; font-size: 13px; }
+  footer a { color: #B5AE9C; margin: 0 8px; }
+
+  @media (max-width: 480px) { .stores { grid-template-columns: 1fr; } .card { padding: 22px 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="/"><img src="/logo.png" alt="" width="30" height="30">WatchBridge</a>
+
+  <span class="eyebrow"><span class="dot"></span>Para la comunidad de Lechu</span>
+  <h1>WatchBridge con <em>20&nbsp;% de descuento</em></h1>
+  <p class="lead">El reproductor que une tu propia lista IPTV con eventos deportivos, las mejores películas del día, búsqueda por voz y recomendaciones. En Google TV, Android TV y móvil.</p>
+
+  <!--
+    Para cambiar la oferta (por ejemplo, el mes de 3,99 EUR) solo hay que tocar el enlace del boton principal (el codigo va en
+    prefilled_promo_code), el texto del codigo de abajo y el titular. El enlace de Lechu no cambia nunca: es /lechu.
+  -->
+  <div class="card">
+    <a class="cta" id="buy" href="https://buy.stripe.com/dRmcN4cax8bd9KZ699fw408?prefilled_promo_code=LECHU20" target="_blank" rel="noopener">Conseguir WatchBridge con el 20&nbsp;% de descuento</a>
+    <div class="code-row">
+      <div class="code" id="code">LECHU20</div>
+      <button class="copy" id="copy" type="button">Copiar</button>
+    </div>
+    <p class="small">El descuento ya va aplicado al pulsar el botón. Si te pide un código, es este. Pago único, para siempre, sin suscripción.</p>
+  </div>
+
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><b>Pruébalo gratis 2 días, sin tarjeta.</b> Descárgalo desde Google Play en tu TV o en tu móvil.</li>
+    <li><b>Si te gusta, paga una sola vez</b> con el botón de arriba y usa el <b>mismo email</b> en la app.</li>
+    <li>Con una licencia: hasta 5 televisores, y tu móvil o tablet no ocupa plaza.</li>
+  </ol>
+
+  <h2>Descárgala en Google Play</h2>
+  <div class="stores">
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dlechu%26utm_medium%3Dshort%26utm_campaign%3Dcreator-lechu" target="_blank" rel="noopener">WatchBridge TV<span>Google TV y Android TV</span></a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dlechu%26utm_medium%3Dshort%26utm_campaign%3Dcreator-lechu" target="_blank" rel="noopener">WatchBridge Mobile<span>Android</span></a>
+  </div>
+  <p class="small" style="text-align:left">El código se aplica al pagar con el botón de arriba. Si compras dentro de la app de Google Play, escribe <b>LECHU20</b> en «¿Tienes un código?» antes de pagar (necesitas la versión más reciente de la app).</p>
+
+  <h2>Qué puedes hacer</h2>
+  <ul>
+    <li>Ver tu lista IPTV con una guía de eventos deportivos y de programación en emisión.</li>
+    <li>Buscar por voz canales, eventos y programas.</li>
+    <li>Descubrir películas y series según lo que sueles ver, y abrir cada recomendación del Google TV en la app que tú usas.</li>
+    <li>Enviar títulos del móvil a la TV y abrirlos en tus plataformas.</li>
+  </ul>
+
+  <p class="note">WatchBridge es un reproductor: no incluye canales ni listas. Cada persona añade la suya propia.</p>
+
+  <footer>
+    <a href="/">watchbridge.app</a><a href="/privacy.html">Privacidad</a><a href="/contact.html">Contacto</a>
+  </footer>
+</div>
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var btn = this, text = document.getElementById('code').textContent;
+    var done = function () { btn.textContent = '¡Copiado!'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  });
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script>
+</body>
+</html>
