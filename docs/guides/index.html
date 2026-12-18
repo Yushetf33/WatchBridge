@@ -66,7 +66,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/doc.css?v=3">
 <!--WBH-CSS--><style>
   html { scroll-padding-top: 84px; }
@@ -91,10 +91,10 @@
   .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
   .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
   .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
-  /* con menos de ~1340 px no cabe el boton del APK junto al menu (ocho enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
-  @media (max-width: 1339px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
-  /* con ocho enlaces el menu no cabe junto al logo y el boton por debajo de ~1120 px: pasa a una segunda fila con desplazamiento */
-  @media (max-width: 1149px) {
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
     html { scroll-padding-top: 112px; }
     .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
     .wbh-cta { padding: 8px 13px; font-size: 13px; }
@@ -111,17 +111,15 @@
   <div class="wbh-in">
     <a class="wbh-brand" href="/"><img src="/logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
     <nav class="wbh-nav" aria-label="Main">
+      <a class="wbh-pill" href="/"><span>Home</span></a>
       <a class="wbh-pill" href="/features.html"><span>Features</span></a>
-      <a class="wbh-pill" href="/iptv.html"><span>Live TV</span></a>
-      <a class="wbh-pill" href="/launchers.html"><span>Launchers</span></a>
-      <a class="wbh-pill" href="/mobile.html"><span>Mobile app</span></a>
-      <a class="wbh-pill" href="/install.html"><span>Install</span></a>
-      <a class="wbh-pill" href="/guides/" aria-current="page"><span>Guides</span></a>
-      <a class="wbh-pill" href="/#pricing"><span>Pricing</span></a>
-      <a class="wbh-pill" href="/contact.html"><span>Contact</span></a>
+      <a class="wbh-pill" href="/iptv.html"><span>IPTV</span></a>
+      <a class="wbh-pill" href="/mobile.html"><span>Mobile</span></a>
+      <a class="wbh-pill" href="/pricing.html"><span>Pricing</span></a>
+      <a class="wbh-pill" href="/help.html" aria-current="page"><span>Help</span></a>
     </nav>
     <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">Download APK</a>
-    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Get WatchBridge</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Try free</a>
     <a class="wbh-lang" data-lang-switch="es" href="/es/guias/" hreflang="es" lang="es" title="Ver en español" aria-label="Ver en español" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">ES</a>
   </div>
 </header>
@@ -149,7 +147,15 @@
     <a class="card" href="/guides/watchbridge-vs-tivimate-iptv-player.html"><h2>WatchBridge vs TiviMate (2026): the IPTV player that does more</h2><p>A TiviMate alternative for Google TV and Fire TV: fast zapping, voice search, movies and series, sports agenda and your recommendations in your player. €4.99 once.</p></a>
     <a class="card" href="/guides/voice-search-iptv-channels-movies-google-tv.html"><h2>Voice search on Google TV: open IPTV channels, matches and movies by voice</h2><p>Tap the microphone, say a channel, a show or match from your IPTV guide, or a movie or series, and WatchBridge TV opens it. What to say and what it needs.</p></a>
     <a class="card" href="/guides/add-stalker-portal-google-tv-fire-tv.html"><h2>Add a Stalker (Ministra) portal to your IPTV on Google TV and Fire TV</h2><p>Some IPTV providers give you a portal address and a MAC instead of an M3U link. Add it in WatchBridge TV and Mobile (experimental): what works, what to check.</p></a>
+    <a class="card" href="/guides/movie-night-vote-from-your-phone.html"><h2>What shall we watch? Vote from any phone, iPhone included</h2><p>Create a voting room on your TV with WatchBridge: friends vote on films and series from their phone browser, with nothing to install and no account.</p></a>
+    <a class="card" href="/guides/use-your-watchbridge-on-a-friends-tv.html"><h2>Use your WatchBridge on a friend’s TV (visit profile)</h2><p>Take your sources, IPTV list with guide and profiles to another TV for 1 to 24 hours, approved from your phone. When you leave, that TV removes them.</p></a>
+    <a class="card" href="/guides/add-sources-built-in-player.html"><h2>Add your sources to the WatchBridge player with a QR code</h2><p>Play films and series inside WatchBridge: choose the built-in player and add your own source addresses from your phone by QR code. None are included.</p></a>
+    <a class="card" href="/guides/choose-player-google-tv.html"><h2>Choose where films and series open on Google TV and Fire TV</h2><p>Built-in player, Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin, Arvio or Emby: how to change where WatchBridge opens a title, and what each one does.</p></a>
+    <a class="card" href="/guides/copy-watchbridge-settings-to-another-tv.html"><h2>Copy your IPTV lists and sources to another TV or phone</h2><p>Move your IPTV lists, guides and player sources from one device to another with a single-use code. Encrypted on the device; the server cannot read it.</p></a>
+    <a class="card" href="/guides/watchbridge-common-problems.html"><h2>WatchBridge common problems and how to fix them</h2><p>Fixes for the usual problems: a recommendation does not open, a source does not start, audio stuck after rewinding, the IPTV guide does not load.</p></a>
+    <a class="card" href="/guides/watchbridge-vs-nuvio-stremio.html"><h2>WatchBridge vs Nuvio and Stremio: which one is for you (December 2026)</h2><p>Nuvio and Stremio are mature add-on players. WatchBridge is the remote-first hub: IPTV guide, voice, group voting, visits and Google TV bridge.</p></a>
   </div>
+  <p><strong>Also in WatchBridge:</strong> play from your own sources inside the app, a TV guide for your IPTV list, and movie night votes with friends. <a href="/">See everything it does</a>.</p>
 
 </main>
 
@@ -158,31 +164,38 @@
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="/"><img src="/logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline">Your TV, your sources, your language.</p>
       <p class="legal">WatchBridge TV is an independent automation and redirection tool. It does not host, store, distribute, or provide any movies, series, streams, channels or other audiovisual content.</p>
       <p class="legal">Not affiliated with, sponsored by, or endorsed by Nuvio, Stremio, Plex, Jellyfin, TiviMate or any IPTV provider — those names are trademarks of their respective owners.</p>
+      <p class="foot-lang"><a data-lang-switch="es" href="/es/guias/" hreflang="es" lang="es" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">Español</a></p>
     </div>
     <div class="foot-cols">
       <div>
         <h4>Product</h4>
         <a href="/features.html">Features</a>
-        <a href="/iptv.html">Live TV</a>
-        <a href="/launchers.html">Projectivy &amp; Monet</a>
+        <a href="/iptv.html">IPTV</a>
         <a href="/mobile.html">Mobile app</a>
+        <a href="/pricing.html">Pricing</a>
+        <a href="/whats-new.html">What’s new</a>
+        <a href="/launchers.html">Projectivy &amp; Monet</a>
         <a href="/apps.html">Compatible apps</a>
-        <a href="/firetv.html">Fire TV</a>
-        <a href="/guides/">Guides</a>
-        <a href="/#pricing">Pricing</a>
       </div>
       <div>
         <h4>Help</h4>
+        <a href="/help.html">Help center</a>
         <a href="/install.html">Install guide</a>
-        <a href="/setup.html">Setup &amp; troubleshooting</a>
+        <a href="/firetv.html">Fire TV</a>
+        <a href="/guides/">Guides</a>
         <a href="/#faq">FAQ</a>
         <a href="/contact.html">Contact</a>
         <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener">YouTube</a>
         <a href="/privacy.html">Privacy policy</a>
-        <a href="https://github.com/Yushetf33/WatchBridge" target="_blank" rel="noopener">Repository</a>
-        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest" target="_blank" rel="noopener">Latest release</a>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (phone)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener">APK for Fire TV</a>
       </div>
     </div>
   </div>
@@ -191,5 +204,5 @@
 <!--/WBF-->
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=4a87214e" defer></script></body>
+<script src="/help.js?v=2933c428" defer></script></body>
 </html>

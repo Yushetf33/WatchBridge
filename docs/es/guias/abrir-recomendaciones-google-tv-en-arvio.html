@@ -96,7 +96,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 <link rel="stylesheet" href="/doc.css?v=3">
 <!--WBH-CSS--><style>
   html { scroll-padding-top: 84px; }
@@ -121,10 +121,10 @@
   .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
   .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
   .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
-  /* con menos de ~1340 px no cabe el boton del APK junto al menu (ocho enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
-  @media (max-width: 1339px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
-  /* con ocho enlaces el menu no cabe junto al logo y el boton por debajo de ~1120 px: pasa a una segunda fila con desplazamiento */
-  @media (max-width: 1149px) {
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
     html { scroll-padding-top: 112px; }
     .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
     .wbh-cta { padding: 8px 13px; font-size: 13px; }
@@ -141,17 +141,15 @@
   <div class="wbh-in">
     <a class="wbh-brand" href="/es/"><img src="/logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
     <nav class="wbh-nav" aria-label="Principal">
+      <a class="wbh-pill" href="/es/"><span>Inicio</span></a>
       <a class="wbh-pill" href="/es/features.html"><span>Funciones</span></a>
-      <a class="wbh-pill" href="/es/iptv.html"><span>TV en directo</span></a>
-      <a class="wbh-pill" href="/es/launchers.html"><span>Launchers</span></a>
-      <a class="wbh-pill" href="/es/mobile.html"><span>App móvil</span></a>
-      <a class="wbh-pill" href="/es/install.html"><span>Instalar</span></a>
-      <a class="wbh-pill" href="/es/guias/" aria-current="page"><span>Guías</span></a>
-      <a class="wbh-pill" href="/es/#pricing"><span>Precio</span></a>
-      <a class="wbh-pill" href="/es/contacto.html"><span>Contacto</span></a>
+      <a class="wbh-pill" href="/es/iptv.html"><span>IPTV</span></a>
+      <a class="wbh-pill" href="/es/mobile.html"><span>Móvil</span></a>
+      <a class="wbh-pill" href="/es/precio.html"><span>Precio</span></a>
+      <a class="wbh-pill" href="/es/ayuda.html" aria-current="page"><span>Ayuda</span></a>
     </nav>
     <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">Descargar APK</a>
-    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Conseguir WatchBridge</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Probar gratis</a>
     <a class="wbh-lang" data-lang-switch="en" href="/guides/open-google-tv-recommendations-in-arvio.html" hreflang="en" lang="en" title="View in English" aria-label="View in English" onclick="try{localStorage.setItem('wbLang','en')}catch(e){}">EN</a>
   </div>
 </header>
@@ -216,6 +214,7 @@
 <h2>Sobre WatchBridge TV</h2>
 <p><strong>WatchBridge TV</strong> es la app de esta guía. Su función estrella: <strong>abre las recomendaciones de Google TV directamente en tu reproductor</strong> (Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin o Arvio), en el título exacto, en vez de en la app de la que venía la recomendación. Además incluye una <a href="/es/iptv.html">guía IPTV para tu propia lista</a> (M3U, Xtream Codes o portal Stalker) con guía en directo, eventos deportivos, multiview, grabaciones y búsqueda por voz. No incluye canales ni contenido: usas tu propia lista y tus propias apps. <a href="/es/">Ver cómo funciona</a> o <a href="https://www.youtube.com/watch?v=zSf4TGh_o3c" target="_blank" rel="noopener">ver el tour completo en vídeo</a>. Prueba gratis de 2 días, sin tarjeta.</p>
   </article>
+  <p><strong>Además en WatchBridge:</strong> reproducir con tus fuentes dentro de la app, guía de tele para tu lista IPTV y votar la película con amigos. <a href="/es/">Mira todo lo que hace</a>.</p>
   <div class="cta" style="margin-top: 2.2rem;"><a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dguide-abrir-recomendaciones-google-tv-en-arvio" rel="noopener">Consigue WatchBridge TV en Google Play</a><a class="alt" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">Descargar APK</a></div>
   <p style="margin: 0.7rem 0 0; font-size: 0.88rem; color: var(--text-muted);">¿Fire TV o un equipo sin Google Play? Descarga el APK (<a href="/es/install.html">guía de instalación</a>). 2 días de prueba sin tarjeta, después 4,99 € una sola vez.</p>
 
@@ -226,31 +225,38 @@
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="/es/"><img src="/logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline">Tu TV, tus fuentes, tu idioma.</p>
       <p class="legal">WatchBridge TV es una herramienta independiente de automatización y redirección. No aloja, almacena, distribuye ni proporciona películas, series, emisiones, canales ni ningún otro contenido audiovisual.</p>
       <p class="legal">Sin afiliación, patrocinio ni respaldo de Nuvio, Stremio, Plex, Jellyfin, TiviMate ni ningún proveedor IPTV: esos nombres son marcas de sus respectivos propietarios.</p>
+      <p class="foot-lang"><a data-lang-switch="en" href="/guides/open-google-tv-recommendations-in-arvio.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('wbLang','en')}catch(e){}">English</a></p>
     </div>
     <div class="foot-cols">
       <div>
         <h4>Producto</h4>
         <a href="/es/features.html">Funciones</a>
-        <a href="/es/iptv.html">TV en directo</a>
-        <a href="/es/launchers.html">Projectivy y Monet</a>
+        <a href="/es/iptv.html">IPTV</a>
         <a href="/es/mobile.html">App móvil</a>
+        <a href="/es/precio.html">Precio</a>
+        <a href="/es/novedades.html">Novedades</a>
+        <a href="/es/launchers.html">Projectivy y Monet</a>
         <a href="/es/apps.html">Apps compatibles</a>
-        <a href="/es/firetv.html">Fire TV</a>
-        <a href="/es/guias/">Guías</a>
-        <a href="/es/#pricing">Precio</a>
       </div>
       <div>
         <h4>Ayuda</h4>
+        <a href="/es/ayuda.html">Centro de ayuda</a>
         <a href="/es/install.html">Guía de instalación</a>
-        <a href="/es/setup.html">Configuración y ayuda</a>
+        <a href="/es/firetv.html">Fire TV</a>
+        <a href="/es/guias/">Guías</a>
         <a href="/es/#faq">Preguntas</a>
         <a href="/es/contacto.html">Contacto</a>
         <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener">YouTube</a>
-        <a href="/privacy.html">Política de privacidad</a>
-        <a href="https://github.com/Yushetf33/WatchBridge" target="_blank" rel="noopener">Repositorio</a>
-        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest" target="_blank" rel="noopener">Última versión</a>
+        <a href="/es/privacidad.html">Política de privacidad</a>
+      </div>
+      <div>
+        <h4>Descargar</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (móvil)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener">APK para Fire TV</a>
       </div>
     </div>
   </div>
@@ -259,5 +265,5 @@
 <!--/WBF-->
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=4a87214e" defer></script></body>
+<script src="/help.js?v=2933c428" defer></script></body>
 </html>

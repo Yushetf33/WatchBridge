@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad — WatchBridge</title>
+<meta name="description" content="Política de privacidad de WatchBridge TV y WatchBridge Mobile: qué datos se recogen, para qué, cuánto duran y cómo pedir que se borren.">
+<link rel="canonical" href="https://watchbridge.app/es/privacidad.html">
+<link rel="alternate" hreflang="en" href="https://watchbridge.app/privacy.html">
+<link rel="alternate" hreflang="es" href="https://watchbridge.app/es/privacidad.html">
+<link rel="alternate" hreflang="x-default" href="https://watchbridge.app/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://watchbridge.app/es/privacidad.html">
+<meta property="og:site_name" content="WatchBridge">
+<meta property="og:title" content="Política de privacidad — WatchBridge">
+<meta property="og:description" content="Política de privacidad de WatchBridge TV y WatchBridge Mobile: qué datos se recogen, para qué, cuánto duran y cómo pedir que se borren.">
+<meta property="og:image" content="https://watchbridge.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/logo-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/logo-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo-180.png">
+
+<!--WBH-CSS--><style>
+  html { scroll-padding-top: 84px; }
+  .wbh { position: sticky; top: 0; z-index: 100; background: #14120D; border-bottom: 1px solid #2E2A20; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
+  .wbh, .wbh * { box-sizing: border-box; }
+  .wbh-in { max-width: 1300px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 0 24px; min-height: 64px; }
+  /* paginas con relleno en el body (instalacion, ajustes, privacidad, guias): la barra se pega arriba y a los lados */
+  .wbh-flush { margin: -4rem -1.5rem 2.5rem; }
+  .wbh-brand { display: flex; align-items: center; gap: 10px; color: #F2EDE0; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; flex-shrink: 0; }
+  .wbh-brand:hover { color: #F2EDE0; text-decoration: none; }
+  .wbh-brand img { width: 28px; height: 28px; border-radius: 7px; display: block; }
+  .wbh-nav { display: flex; align-items: stretch; gap: 2px; flex: 1; min-width: 0; align-self: stretch; }
+  .wbh-pill { display: inline-flex; align-items: center; padding: 0 8px; border-bottom: 2px solid transparent; color: #B5AE9C; font-size: 14.5px; font-weight: 550; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
+  .wbh-pill:hover { color: #F2EDE0; text-decoration: none; }
+  .wbh-pill[aria-current="page"] { color: #F2EDE0; border-bottom-color: #FFD84D; }
+  .wbh-dot { display: none; }
+  .wbh-apk { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 12px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color .15s ease, color .15s ease; }
+  .wbh-apk:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
+  .apk-btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; box-sizing: border-box; padding: 0 20px; border: 1px solid #6B6350; border-radius: 8px; color: #F2EDE0; background: transparent; font: 600 15px/1 "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; text-decoration: none; vertical-align: middle; white-space: nowrap; transition: border-color .15s ease, color .15s ease; }
+  .apk-btn:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
+  .wbh-cta { flex-shrink: 0; display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 3px; background: #FFD84D; color: #16120A; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .15s ease; }
+  .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
+  .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
+  .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
+    html { scroll-padding-top: 112px; }
+    .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
+    .wbh-cta { padding: 8px 13px; font-size: 13px; }
+    .wbh-nav { order: 3; flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 8px -18px 0; padding: 0 12px; }
+    .wbh-nav::-webkit-scrollbar { display: none; }
+    .wbh-pill { padding: 12px 11px; font-size: 14px; }
+  }
+</style><!--/WBH-CSS-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"><link rel="stylesheet" href="/site.css?v=9"><link rel="stylesheet" href="/doc.css?v=3"></head>
+<body>
+<!--WBH-->
+<header class="wbh">
+  <div class="wbh-in">
+    <a class="wbh-brand" href="/es/"><img src="/logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
+    <nav class="wbh-nav" aria-label="Principal">
+      <a class="wbh-pill" href="/es/"><span>Inicio</span></a>
+      <a class="wbh-pill" href="/es/features.html"><span>Funciones</span></a>
+      <a class="wbh-pill" href="/es/iptv.html"><span>IPTV</span></a>
+      <a class="wbh-pill" href="/es/mobile.html"><span>Móvil</span></a>
+      <a class="wbh-pill" href="/es/precio.html"><span>Precio</span></a>
+      <a class="wbh-pill" href="/es/ayuda.html"><span>Ayuda</span></a>
+    </nav>
+    <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">Descargar APK</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Probar gratis</a>
+    <a class="wbh-lang" data-lang-switch="en" href="/privacy.html" hreflang="en" lang="en" title="View in English" aria-label="View in English" onclick="try{localStorage.setItem('wbLang','en')}catch(e){}">EN</a>
+  </div>
+</header>
+<!--/WBH-->
+
+<main class="doc">
+
+  <header class="doc-head">
+    <h1>Política de privacidad</h1>
+    <p class="updated">Última actualización: diciembre de 2026</p>
+    <p>Esta política cubre <strong>WatchBridge TV</strong> (Android TV / Google TV / Fire TV) y <strong>WatchBridge Mobile</strong> (móviles y tablets Android): dos apps que comparten cuenta y servidor, y que aquí llamamos «la app».</p>
+  </header>
+
+  <section>
+    <h2>Qué hace la app</h2>
+    <p>La app detecta una recomendación que seleccionas en el launcher de tu aparato, identifica el título y lo abre en una app de terceros que tú has elegido (Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin o Arvio) o lo reproduce en su propio reproductor desde fuentes que tú añades. También muestra una guía de TV para tu propia lista IPTV. No aloja ni ofrece películas, series, canales ni ningún otro contenido audiovisual.</p>
+  </section>
+
+  <section>
+    <h2>Datos que recogemos</h2>
+    <ul>
+      <li><strong>Dirección de correo</strong>: solo para comprobar tu suscripción o licencia y enlazarla entre tus aparatos. Nunca vemos ni guardamos tus datos de pago: los gestionan Stripe (versión APK) o la facturación de Google Play (versión de Play).</li>
+      <li><strong>Identificador y nombre del aparato</strong>: un identificador del sistema Android (no ligado a tu cuenta de Google) y un nombre legible como «Chromecast with Google TV», para que puedas reconocer y gestionar tus aparatos vinculados.</li>
+      <li><strong>Actividad que generas en la app</strong>: títulos que abres, que añades a «Mi lista» o que se resuelven al pulsar una recomendación. Sirve para funciones opcionales como Historial, Continuar viendo y «Recomendado para ti», y para sincronizarlo entre tus aparatos.</li>
+      <li><strong>Códigos de referido</strong>: el tuyo y, si lo escribes, el de quien te invitó, para llevar el programa de referidos.</li>
+      <li><strong>Perfiles</strong>: el nombre y el color de cada perfil que creas (hasta cuatro por cuenta), para que aparezca igual en la TV y en el móvil.</li>
+      <li><strong>Favoritos de IPTV</strong>: los canales que marcas, guardados como identificadores y nombres de canal y ligados a un resumen irreversible (hash) del origen de tu lista. Nuestro servidor nunca tiene la dirección, el usuario ni la contraseña de tu lista en forma legible.</li>
+      <li><strong>Identificador de notificaciones</strong>: el que Firebase Cloud Messaging de Google asigna a cada aparato, solo para avisar a tu TV cuando le envías un título o un canal desde el móvil. Lo que envías se guarda solo hasta que la TV lo recoge.</li>
+      <li><strong>Contadores de uso anónimos</strong>: las apps envían unos pocos contadores a nuestro servidor para ver dónde se atasca la gente: que se llegó a un paso (por ejemplo «abrió IPTV»), por qué no cargó una lista IPTV (un motivo genérico como «tiempo agotado»), la versión de la app, el tipo de aparato (TV, Fire TV o móvil) y el día en que se instaló. No llevan correo, identificador, título, dirección de lista ni otros datos personales, y se guardan solo como totales diarios.</li>
+      <li><strong>Salas de votación («¿Qué vemos hoy?»)</strong>: cuando creas una sala en tu TV, la app envía a nuestro servidor los títulos de la sala (nombres, años, direcciones de carátulas y resúmenes cortos de hasta 12 películas o series de tu lista y de títulos populares) para que los invitados voten desde el navegador de su móvil, sin instalar nada. Cada invitado puede escribir un nombre, si quiere; guardamos ese nombre, un identificador aleatorio y los votos, solo mientras la sala existe. No interviene ningún correo, cuenta, historial ni dato del aparato. La sala se borra cuando el anfitrión la termina o sale, y en todo caso sola a las dos horas. Se guarda durante una hora un resumen irreversible de la dirección IP de quien la crea, solo para limitar cuántas salas puede crear una persona. La página de votación no usa cookies ni analíticas; recuerda tu sitio solo en la pestaña del navegador, y la parte secreta del enlace va en una zona de la dirección que el navegador no envía a ningún servidor.</li>
+      <li><strong>Perfil de visita</strong>: cuando apruebas una visita desde tu móvil, tus fuentes, tus listas IPTV con su guía y tus perfiles se cifran en el móvil con una clave que solo viaja dentro del código QR que muestra esa TV. Nuestro servidor guarda ese paquete, que no puede leer, solo hasta que la TV lo recoge o la visita termina. Mientras dura la visita guardamos además un permiso temporal ligado a tu correo para que esa TV pueda leer y actualizar tu historial, «Mi lista», favoritos y posición de reproducción. Durante ese tiempo la TV anfitriona puede mostrar las listas y el historial de todos tus perfiles, y lo que veas allí se guarda en tu cuenta. Puedes terminar la visita desde tu móvil o desde esa TV. Al terminar o agotarse el tiempo (de 1 a 24 horas), el permiso deja de funcionar y la TV borra tus datos; una TV apagada los borra la próxima vez que se encienda.</li>
+      <li><strong>Copiar tu configuración a otro aparato</strong>: tus fuentes y listas se cifran en tu aparato con una clave que nuestro servidor nunca recibe, se guardan unos minutos bajo un código de un solo uso y se borran al recogerse o al caducar el código.</li>
+      <li><strong>Mensajes que nos envías</strong>: si usas el <a href="/es/contacto.html">formulario de contacto</a>: tu mensaje, el correo solo si decides añadirlo, y el idioma y la página desde donde escribiste. Guardamos los 500 mensajes más recientes y los anteriores se borran solos. No guardamos tu dirección IP: conservamos una hora un resumen irreversible de ella, solo para limitar cuántos mensajes puede enviar una persona.</li>
+    </ul>
+    <p><strong>Aprendido solo en tu aparato:</strong> el reproductor anota qué fuentes arrancan bien y cuáles fallan, para ordenarlas mejor. Guarda el nombre de la fuente, un perfil técnico del enlace y contadores, nunca títulos ni direcciones, y no se envía a nuestros servidores. Puedes desactivarlo o borrarlo en la app.</p>
+    <p><strong>Servicio de accesibilidad (TV):</strong> solo se usa para detectar clics en las tarjetas de recomendación del launcher de la TV (Google TV, Android TV, Fire TV, Projectivy y Monet). Después de que pulses una tarjeta en Projectivy o Monet mira además, durante unos segundos, el nombre de la app que se abre. No lee el contenido de otras apps.</p>
+    <p>No recogemos contactos, ubicación, datos de micrófono o cámara, ni el historial de navegación fuera de la app. No usamos SDK de publicidad ni de analíticas de terceros.</p>
+  </section>
+
+  <section>
+    <h2>Analíticas de la web</h2>
+    <p>Esta web (watchbridge.app) usa <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> para contar visitas. No usa cookies y, según Cloudflare, no sigue a cada visitante entre sitios. Solo vemos cifras agregadas como páginas vistas, qué páginas se visitan, desde qué sitio se llega, el país, el tipo de aparato y la velocidad de carga. Nuestro servidor cuenta además cuántas veces al día se pulsa cada botón de descarga (el APK o el enlace a Google Play) en cada página, sin cookies, dirección IP ni otros datos personales. Las apps no llevan analíticas de terceros; los únicos contadores que envían son los anónimos descritos en «Datos que recogemos».</p>
+  </section>
+
+  <section>
+    <h2>Terceros que intervienen</h2>
+    <ul>
+      <li><strong><a href="https://www.themoviedb.org/">The Movie Database (TMDB)</a></strong>: recibe el texto del título recomendado para identificar la película o serie exacta. No se envía cuenta ni dato personal. En la página de votación las carátulas se cargan directamente de los servidores de imágenes de TMDB, que ven por tanto la dirección IP del visitante, como en cualquier descarga de una imagen.</li>
+      <li><strong>Stripe</strong> (versión APK) o <strong>facturación de Google Play</strong> (versión de Play): cobran directamente; nunca recibimos los datos de tu tarjeta.</li>
+      <li><strong>Vercel</strong> y <strong>Upstash</strong>: alojan el servidor y la pequeña base de datos que guarda lo descrito arriba (incluidas las salas temporales). Como cualquier proveedor de alojamiento, conservan los registros técnicos habituales de las peticiones.</li>
+      <li><strong>Google Firebase Cloud Messaging</strong>: entrega la notificación que avisa a tu TV de que tiene algo pendiente. No contiene título ni datos personales.</li>
+      <li><strong><a href="https://ntfy.sh/">ntfy</a></strong>: servicio de avisos que lleva al móvil del autor el texto de un mensaje enviado por el formulario de contacto (nunca tu correo).</li>
+      <li><strong>Cloudflare</strong>: ofrece las analíticas de la web descritas arriba.</li>
+      <li><strong>GitHub</strong>: aloja las descargas de APK de la versión fuera de Play (la descarga no lleva datos personales).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Conservación y borrado de datos</h2>
+    <p>Quitar un aparato en «Gestionar dispositivos» lo desvincula al momento. Para borrar todos los datos de tu cuenta (correo, aparatos vinculados e historial), escríbenos al correo de abajo y los eliminaremos, normalmente en pocos días. Los contadores anónimos no tienen datos personales y se guardan como totales diarios, así que no hay nada que borrar en ellos.</p>
+  </section>
+
+  <section>
+    <h2>Privacidad de menores</h2>
+    <p>La app no está dirigida a menores y no recoge datos de ellos de forma consciente.</p>
+  </section>
+
+  <section>
+    <h2>Cambios en esta política</h2>
+    <p>Si esta política cambia de forma relevante, se actualizará la fecha de «Última actualización» de arriba.</p>
+  </section>
+
+  <section>
+    <h2>Contacto</h2>
+    <p>Preguntas o peticiones de borrado: <a href="mailto:contacto@watchbridge.app">contacto@watchbridge.app</a></p>
+  </section>
+
+</main>
+
+<!--WBF-->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="/es/"><img src="/logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline">Tu TV, tus fuentes, tu idioma.</p>
+      <p class="legal">WatchBridge TV es una herramienta independiente de automatización y redirección. No aloja, almacena, distribuye ni proporciona películas, series, emisiones, canales ni ningún otro contenido audiovisual.</p>
+      <p class="legal">Sin afiliación, patrocinio ni respaldo de Nuvio, Stremio, Plex, Jellyfin, TiviMate ni ningún proveedor IPTV: esos nombres son marcas de sus respectivos propietarios.</p>
+      <p class="foot-lang"><a data-lang-switch="en" href="/privacy.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('wbLang','en')}catch(e){}">English</a></p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Producto</h4>
+        <a href="/es/features.html">Funciones</a>
+        <a href="/es/iptv.html">IPTV</a>
+        <a href="/es/mobile.html">App móvil</a>
+        <a href="/es/precio.html">Precio</a>
+        <a href="/es/novedades.html">Novedades</a>
+        <a href="/es/launchers.html">Projectivy y Monet</a>
+        <a href="/es/apps.html">Apps compatibles</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="/es/ayuda.html">Centro de ayuda</a>
+        <a href="/es/install.html">Guía de instalación</a>
+        <a href="/es/firetv.html">Fire TV</a>
+        <a href="/es/guias/">Guías</a>
+        <a href="/es/#faq">Preguntas</a>
+        <a href="/es/contacto.html">Contacto</a>
+        <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener">YouTube</a>
+        <a href="/es/privacidad.html">Política de privacidad</a>
+      </div>
+      <div>
+        <h4>Descargar</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (móvil)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener">APK para Fire TV</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/apk-track.js" defer></script>
+<!--/WBF-->
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;53bb5b5a12a24a2bbaf49ec038bedac7&quot;}"></script><!-- End Cloudflare Web Analytics -->
+
+
+<script src="/help.js?v=2933c428" defer></script></body></html>

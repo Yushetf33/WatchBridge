@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WatchBridge Mobile — IPTV player for Android phones &amp; tablets</title>
+<title>WatchBridge Mobile for Android — IPTV, Send to TV and visits</title>
 <meta name="description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
 <link rel="canonical" href="https://watchbridge.app/mobile.html">
 <link rel="alternate" hreflang="en" href="https://watchbridge.app/mobile.html">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://watchbridge.app/mobile.html">
 <meta property="og:site_name" content="WatchBridge">
-<meta property="og:title" content="WatchBridge Mobile — IPTV player for Android phones &amp; tablets">
+<meta property="og:title" content="WatchBridge Mobile for Android — IPTV, Send to TV and visits">
 <meta property="og:description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
 <meta property="og:image" content="https://watchbridge.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="WatchBridge Mobile on an Android phone and a tablet: channel list, TV guide and multiview">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WatchBridge Mobile — IPTV player for Android phones &amp; tablets">
+<meta name="twitter:title" content="WatchBridge Mobile for Android — IPTV, Send to TV and visits">
 <meta name="twitter:description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
 <meta name="twitter:image" content="https://watchbridge.app/og-image.jpg">
 <meta name="twitter:image:alt" content="WatchBridge Mobile on an Android phone and a tablet: channel list, TV guide and multiview">
@@ -129,10 +129,10 @@
   .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
   .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
   .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
-  /* con menos de ~1340 px no cabe el boton del APK junto al menu (ocho enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
-  @media (max-width: 1339px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
-  /* con ocho enlaces el menu no cabe junto al logo y el boton por debajo de ~1120 px: pasa a una segunda fila con desplazamiento */
-  @media (max-width: 1149px) {
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
     html { scroll-padding-top: 112px; }
     .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
     .wbh-cta { padding: 8px 13px; font-size: 13px; }
@@ -144,7 +144,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
 <!--WBH-->
@@ -152,17 +152,15 @@
   <div class="wbh-in">
     <a class="wbh-brand" href="./"><img src="logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
     <nav class="wbh-nav" aria-label="Main">
+      <a class="wbh-pill" href="./"><span data-i18n="hdr.home">Home</span></a>
       <a class="wbh-pill" href="features.html"><span data-i18n="hdr.features">Features</span></a>
-      <a class="wbh-pill" href="iptv.html"><span data-i18n="hdr.live">Live TV</span></a>
-      <a class="wbh-pill" href="launchers.html"><span data-i18n="hdr.launchers">Launchers</span></a>
-      <a class="wbh-pill" href="mobile.html" aria-current="page"><span data-i18n="hdr.mobile">Mobile app</span></a>
-      <a class="wbh-pill" href="install.html"><span data-i18n="hdr.install">Install</span></a>
-      <a class="wbh-pill" href="guides/"><span data-i18n="hdr.guides">Guides</span></a>
-      <a class="wbh-pill" href="./#pricing"><span data-i18n="hdr.pricing">Pricing</span></a>
-      <a class="wbh-pill" href="contact.html"><span data-i18n="hdr.contact">Contact</span></a>
+      <a class="wbh-pill" href="iptv.html"><span data-i18n="hdr.live">IPTV</span></a>
+      <a class="wbh-pill" href="mobile.html" aria-current="page"><span data-i18n="hdr.mobile">Mobile</span></a>
+      <a class="wbh-pill" href="pricing.html"><span data-i18n="hdr.pricing">Pricing</span></a>
+      <a class="wbh-pill" href="help.html"><span data-i18n="hdr.help">Help</span></a>
     </nav>
     <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener" data-i18n="hdr.apk">Download APK</a>
-    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener" data-i18n="hdr.cta">Get WatchBridge</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener" data-i18n="hdr.cta">Try free</a>
     <a class="wbh-lang" data-lang-switch="es" href="/es/mobile.html" hreflang="es" lang="es" title="Ver en español" aria-label="Ver en español" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">ES</a>
   </div>
 </header>
@@ -172,8 +170,9 @@
   <div class="wrap hero-grid">
     <div>
       <p class="kicker" data-i18n="eyebrow">Android phone &amp; tablet</p>
-      <h1 class="h1" data-i18n="h1">WatchBridge Mobile: your IPTV and your TV, in your pocket</h1>
+      <h1 class="h1" data-i18n="h1">WatchBridge Mobile for Android: your IPTV and your TV in your pocket</h1>
       <p class="lede" data-i18n="lede1">A player for <strong>your own M3U or Xtream list</strong> on Android phones and tablets: a scrollable TV guide, sports events with live scores, up to three channels at once and a button to send what you are watching to your TV. Same account as WatchBridge TV.</p>
+      <p class="note" data-i18n="ios">WatchBridge Mobile is for Android. There is no iPhone app yet, but with an iPhone you can vote in “What shall we watch?” rooms from the browser.</p>
       <p class="muted" style="margin: -10px 0 30px;" data-i18n="lede2">2-day free trial, no card. Then €4.99 once, for all your devices.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dmobile-hero" data-i18n="ctaBeta">Get it on Google Play</a>
@@ -181,7 +180,7 @@
       </div>
       <p class="note" data-i18n="ctaNote">Android 7.0 or newer · updates through Google Play</p>
     </div>
-    <figure class="fig hero-video"><video controls playsinline preload="metadata" poster="mobile-showcase-poster.jpg" data-es-src="/mobile-showcase-es.mp4" data-es-poster="/mobile-showcase-es-poster.jpg" aria-label="WatchBridge Mobile on a phone and a tablet: continue watching, TV guide, sports events, channel actions and multiview"><source src="mobile-showcase.mp4" type="video/mp4"></video></figure>
+    <figure class="fig hero-video"><video controls playsinline preload="none" poster="mobile-showcase-poster.jpg" data-es-src="/mobile-showcase-es.mp4" data-es-poster="/mobile-showcase-es-poster.jpg" aria-label="WatchBridge Mobile on a phone and a tablet: continue watching, TV guide, sports events, channel actions and multiview"><source src="mobile-showcase.mp4" type="video/mp4"></video></figure>
   </div>
 </section>
 
@@ -239,6 +238,7 @@
       <p class="kicker"><span class="num">03</span><span data-i18n="hEyebrow">Together with WatchBridge TV</span></p>
       <div><h2 class="h2" data-i18n="hH2">One account, every screen</h2><p class="lede" data-i18n="hP">Use the same email on the phone and on the TV: the trial and the payment cover both. Your watch history and My list are shared (with up to four profiles, so each person at home keeps their own), and from the phone you can send content to the TV or ask it to record.</p></div>
     </div>
+    <p style="margin-top: 22px; color: var(--muted); max-width: 46em;" data-i18n="mob.visit"><strong>Your visit key:</strong> scan the QR on a friend’s TV and use your sources, IPTV and profiles there for 1 to 24 hours (their TV needs 1.8.65 or later). You can vote in “What shall we watch?” rooms too. <a href="guides/use-your-watchbridge-on-a-friends-tv.html">How a visit works</a>.</p>
   </div>
 </section>
 
@@ -290,31 +290,38 @@
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="./"><img src="logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline" data-i18n="ft.tagline">Your TV, your sources, your language.</p>
       <p class="legal" data-i18n="ft.legal1">WatchBridge Mobile is an independent player and remote companion. It does not host, store, distribute, or provide any movies, series, streams, channels or other audiovisual content: you add your own lists from your own provider.</p>
       <p class="legal" data-i18n="ft.legal2">Not affiliated with, sponsored by, or endorsed by Nuvio, Stremio, Plex, Jellyfin, TiviMate or any IPTV provider — those names are trademarks of their respective owners.</p>
+      <p class="foot-lang"><a data-lang-switch="es" href="/es/mobile.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">Español</a></p>
     </div>
     <div class="foot-cols">
       <div>
         <h4 data-i18n="ft.h.product">Product</h4>
         <a href="features.html" data-i18n="ft.features">Features</a>
-        <a href="iptv.html" data-i18n="ft.live">Live TV</a>
-        <a href="launchers.html" data-i18n="ft.launchers">Projectivy &amp; Monet</a>
+        <a href="iptv.html" data-i18n="ft.live">IPTV</a>
         <a href="mobile.html" data-i18n="ft.mobile">Mobile app</a>
+        <a href="pricing.html" data-i18n="ft.pricing">Pricing</a>
+        <a href="whats-new.html" data-i18n="ft.news">What’s new</a>
+        <a href="launchers.html" data-i18n="ft.launchers">Projectivy &amp; Monet</a>
         <a href="apps.html" data-i18n="ft.apps">Compatible apps</a>
-        <a href="firetv.html" data-i18n="ft.firetv">Fire TV</a>
-        <a href="guides/" data-i18n="ft.guides">Guides</a>
-        <a href="./#pricing" data-i18n="ft.pricing">Pricing</a>
       </div>
       <div>
         <h4 data-i18n="ft.h.support">Help</h4>
+        <a href="help.html" data-i18n="ft.help">Help center</a>
         <a href="install.html" data-i18n="ft.install">Install guide</a>
-        <a href="setup.html" data-i18n="ft.setup">Setup &amp; troubleshooting</a>
+        <a href="firetv.html" data-i18n="ft.firetv">Fire TV</a>
+        <a href="guides/" data-i18n="ft.guides">Guides</a>
         <a href="./#faq" data-i18n="ft.faq">FAQ</a>
         <a href="contact.html" data-i18n="ft.contact">Contact</a>
         <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener" data-i18n="ft.youtube">YouTube</a>
         <a href="privacy.html" data-i18n="ft.privacy">Privacy policy</a>
-        <a href="https://github.com/Yushetf33/WatchBridge" target="_blank" rel="noopener" data-i18n="ft.repo">Repository</a>
-        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest" target="_blank" rel="noopener" data-i18n="ft.release">Latest release</a>
+      </div>
+      <div>
+        <h4 data-i18n="ft.h.download">Download</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener" data-i18n="ft.playtv">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener" data-i18n="ft.playmobile">Google Play (phone)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener" data-i18n="ft.apktv">APK for Fire TV</a>
       </div>
     </div>
   </div>
@@ -325,41 +332,45 @@
 <script>
   tvrbApplyI18n({
       /*WBH-DICT*/
+      "hdr.home": "Inicio",
       "hdr.features": "Funciones",
-      "hdr.live": "TV en directo",
-      "hdr.launchers": "Launchers",
-      "hdr.mobile": "App móvil",
-      "hdr.install": "Instalar",
-      "hdr.guides": "Guías",
+      "hdr.live": "IPTV",
+      "hdr.mobile": "Móvil",
       "hdr.pricing": "Precio",
-      "hdr.contact": "Contacto",
-      "hdr.cta": "Conseguir WatchBridge",
+      "hdr.help": "Ayuda",
+      "hdr.cta": "Probar gratis",
       "hdr.apk": "Descargar APK",
       "ft.features": "Funciones",
-      "ft.live": "TV en directo",
-      "ft.launchers": "Projectivy y Monet",
+      "ft.live": "IPTV",
       "ft.mobile": "App móvil",
+      "ft.pricing": "Precio",
+      "ft.news": "Novedades",
+      "ft.launchers": "Projectivy y Monet",
       "ft.apps": "Apps compatibles",
+      "ft.help": "Centro de ayuda",
+      "ft.install": "Guía de instalación",
       "ft.firetv": "Fire TV",
       "ft.guides": "Guías",
-      "ft.pricing": "Precio",
-      "ft.install": "Guía de instalación",
-      "ft.setup": "Configuración y ayuda",
       "ft.faq": "Preguntas",
       "ft.contact": "Contacto",
       "ft.youtube": "YouTube",
       "ft.privacy": "Política de privacidad",
-      "ft.repo": "Repositorio",
-      "ft.release": "Última versión",
+      "ft.playtv": "Google Play (TV)",
+      "ft.playmobile": "Google Play (móvil)",
+      "ft.apktv": "APK para Fire TV",
+      "ft.tagline": "Tu TV, tus fuentes, tu idioma.",
       "ft.h.product": "Producto",
       "ft.h.support": "Ayuda",
+      "ft.h.download": "Descargar",
       "ft.legal1": "WatchBridge Mobile es un reproductor y mando independiente. No aloja, almacena, distribuye ni ofrece películas, series, emisiones, canales ni ningún otro contenido audiovisual: tú añades tus propias listas de tu propio proveedor.",
       "ft.legal2": "No está afiliada, patrocinada ni respaldada por Nuvio, Stremio, Plex, Jellyfin, TiviMate ni ningún proveedor de IPTV; esos nombres son marcas de sus respectivos propietarios.",
       /*/WBH-DICT*/
+      "mob.visit": "<strong>Llave de visita:</strong> escanea el QR de la TV de un amigo y usa allí tus fuentes, IPTV y perfiles de 1 a 24 horas (su TV necesita la 1.8.65 o posterior). También puedes votar en las salas «¿Qué vemos hoy?». <a href=\"guides/use-your-watchbridge-on-a-friends-tv.html\">Cómo funciona la visita</a>.",
       "cta2": "Descargar el APK",
       "eyebrow": "Móvil y tablet Android",
-      "h1": "WatchBridge Mobile: tu IPTV y tu TV, en el bolsillo",
+      "h1": "WatchBridge Mobile para Android: tu IPTV y tu TV en el bolsillo",
       "lede1": "Un reproductor para <strong style=\"color: #E8E9EB;\">tu propia lista M3U o Xtream</strong> en móviles y tablets Android: guía de TV con desplazamiento, eventos deportivos con marcador en directo, hasta tres canales a la vez y un botón para enviar lo que ves a tu TV. La misma cuenta que WatchBridge TV.",
+      "ios": "WatchBridge Mobile es para Android. Todavía no hay app para iPhone, pero con un iPhone puedes votar en las salas «¿Qué vemos hoy?» desde el navegador.",
       "lede2": "2 días gratis, sin tarjeta. Después, 4,99 € una sola vez, para todos tus dispositivos.",
       "cta": "Descargar el APK",
       "ctaBeta": "Consíguela en Google Play",
@@ -425,5 +436,5 @@
   });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=4a87214e" defer></script></body>
+<script src="/help.js?v=2933c428" defer></script></body>
 </html>

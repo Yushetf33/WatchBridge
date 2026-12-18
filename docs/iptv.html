@@ -178,10 +178,10 @@
   .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
   .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
   .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
-  /* con menos de ~1340 px no cabe el boton del APK junto al menu (ocho enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
-  @media (max-width: 1339px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
-  /* con ocho enlaces el menu no cabe junto al logo y el boton por debajo de ~1120 px: pasa a una segunda fila con desplazamiento */
-  @media (max-width: 1149px) {
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
     html { scroll-padding-top: 112px; }
     .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
     .wbh-cta { padding: 8px 13px; font-size: 13px; }
@@ -193,7 +193,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
 <!--WBH-->
@@ -201,17 +201,15 @@
   <div class="wbh-in">
     <a class="wbh-brand" href="./"><img src="logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
     <nav class="wbh-nav" aria-label="Main">
+      <a class="wbh-pill" href="./"><span data-i18n="hdr.home">Home</span></a>
       <a class="wbh-pill" href="features.html"><span data-i18n="hdr.features">Features</span></a>
-      <a class="wbh-pill" href="iptv.html" aria-current="page"><span data-i18n="hdr.live">Live TV</span></a>
-      <a class="wbh-pill" href="launchers.html"><span data-i18n="hdr.launchers">Launchers</span></a>
-      <a class="wbh-pill" href="mobile.html"><span data-i18n="hdr.mobile">Mobile app</span></a>
-      <a class="wbh-pill" href="install.html"><span data-i18n="hdr.install">Install</span></a>
-      <a class="wbh-pill" href="guides/"><span data-i18n="hdr.guides">Guides</span></a>
-      <a class="wbh-pill" href="./#pricing"><span data-i18n="hdr.pricing">Pricing</span></a>
-      <a class="wbh-pill" href="contact.html"><span data-i18n="hdr.contact">Contact</span></a>
+      <a class="wbh-pill" href="iptv.html" aria-current="page"><span data-i18n="hdr.live">IPTV</span></a>
+      <a class="wbh-pill" href="mobile.html"><span data-i18n="hdr.mobile">Mobile</span></a>
+      <a class="wbh-pill" href="pricing.html"><span data-i18n="hdr.pricing">Pricing</span></a>
+      <a class="wbh-pill" href="help.html"><span data-i18n="hdr.help">Help</span></a>
     </nav>
     <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener" data-i18n="hdr.apk">Download APK</a>
-    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener" data-i18n="hdr.cta">Get WatchBridge</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener" data-i18n="hdr.cta">Try free</a>
     <a class="wbh-lang" data-lang-switch="es" href="/es/iptv.html" hreflang="es" lang="es" title="Ver en español" aria-label="Ver en español" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">ES</a>
   </div>
 </header>
@@ -230,7 +228,7 @@
       </div>
       <p class="facts"><span>M3U / M3U8</span><span>Xtream Codes</span><span data-i18n="hero.pill3">M3U file</span><span data-i18n="hero.pill4">Stalker portal</span><span>XMLTV EPG</span></p>
     </div>
-    <figure class="fig hero-video"><video controls playsinline preload="metadata" poster="iptv-tour-poster.jpg" data-es-src="/iptv-tour-es.mp4" data-es-poster="/iptv-tour-es-poster.jpg" aria-label="IPTV tour: sports events, guide, alerts, favorites, Multiview, movies and series"><source src="iptv-tour.mp4" type="video/mp4"></video><figcaption><strong data-i18n="hero.mvh">The whole IPTV player in 90 seconds</strong> <span data-i18n="hero.tp">Sports events from your guide with live scores, the live guide, program alerts, favorites, audio track selection, opening a title in Nuvio or Stremio, Multiview, recording to a USB drive or the TV's storage, search by typing or voice — and Movies and Series when your list is an Xtream Codes account. Recorded on a real TV; the live pictures are blurred in this demo.</span></figcaption></figure>
+    <figure class="fig hero-video"><video controls playsinline preload="none" poster="iptv-tour-poster.jpg" data-es-src="/iptv-tour-es.mp4" data-es-poster="/iptv-tour-es-poster.jpg" aria-label="IPTV tour: sports events, guide, alerts, favorites, Multiview, movies and series"><source src="iptv-tour.mp4" type="video/mp4"></video><figcaption><strong data-i18n="hero.mvh">The whole IPTV player in 90 seconds</strong> <span data-i18n="hero.tp">Sports events from your guide with live scores, the live guide, program alerts, favorites, audio track selection, opening a title in Nuvio or Stremio, Multiview, recording to a USB drive or the TV's storage, search by typing or voice — and Movies and Series when your list is an Xtream Codes account. Recorded on a real TV; the live pictures are blurred in this demo.</span></figcaption></figure>
   </div>
 </section>
 
@@ -255,7 +253,7 @@
         <p class="lead" data-i18n="big.fav.p">Hold OK on any programme in a channel's row, choose “Add channel to favorites”, and a star marks it. One tap on the Group button shows only your favorites — out of hundreds of channels.</p>
         
       </div>
-      <div class="band-media"><figure class="fig "><video controls playsinline preload="metadata" poster="clip-favorites-poster.jpg" data-es-src="/clip-favorites-es.mp4" data-es-poster="/clip-favorites-es-poster.jpg" aria-label="IPTV favorites"><source src="clip-favorites.mp4" type="video/mp4"></video></figure></div>
+      <div class="band-media"><figure class="fig "><video controls playsinline preload="none" poster="clip-favorites-poster.jpg" data-es-src="/clip-favorites-es.mp4" data-es-poster="/clip-favorites-es-poster.jpg" aria-label="IPTV favorites"><source src="clip-favorites.mp4" type="video/mp4"></video></figure></div>
     </div>
     <div class="band flip">
       <div>
@@ -264,7 +262,7 @@
         <p class="lead" data-i18n="big.mv.p">Hold OK on a channel while another one is playing and choose Multiview. Left and Right pick which one plays sound; OK takes one full screen. The live picture is blurred in this demo.</p>
         <p class="note" data-i18n="big.mv.n">It needs a source that allows two streams at once. WatchBridge includes its own software decoder for MPEG-2 channels, so devices without one can show them too.</p>
       </div>
-      <div class="band-media"><figure class="fig "><video controls playsinline preload="metadata" poster="clip-multiview-poster.jpg" data-es-src="/clip-multiview-es.mp4" data-es-poster="/clip-multiview-es-poster.jpg" aria-label="IPTV Multiview: two channels at once"><source src="clip-multiview.mp4" type="video/mp4"></video></figure></div>
+      <div class="band-media"><figure class="fig "><video controls playsinline preload="none" poster="clip-multiview-poster.jpg" data-es-src="/clip-multiview-es.mp4" data-es-poster="/clip-multiview-es-poster.jpg" aria-label="IPTV Multiview: two channels at once"><source src="clip-multiview.mp4" type="video/mp4"></video></figure></div>
     </div>
     <div class="band">
       <div>
@@ -273,7 +271,7 @@
         <p class="lead" data-i18n="big.voice.p">Press the magnifier and type a channel or what you want to watch — or press the microphone and say it (“put on BBC News”, “put on Men in Black”). WatchBridge looks it up in the TV guide, or lets you pick between the channels showing it. The live picture is blurred in this demo.</p>
         
       </div>
-      <div class="band-media"><figure class="fig "><video controls playsinline preload="metadata" poster="clip-voice-poster.jpg" data-es-src="/clip-voice-es.mp4" data-es-poster="/clip-voice-es-poster.jpg" aria-label="IPTV search by typing or voice"><source src="clip-voice.mp4" type="video/mp4"></video></figure></div>
+      <div class="band-media"><figure class="fig "><video controls playsinline preload="none" poster="clip-voice-poster.jpg" data-es-src="/clip-voice-es.mp4" data-es-poster="/clip-voice-es-poster.jpg" aria-label="IPTV search by typing or voice"><source src="clip-voice.mp4" type="video/mp4"></video></figure></div>
     </div>
   </div>
 </section>
@@ -318,6 +316,7 @@
   <dt data-i18n="f.devices">Google TV and Fire TV</dt>
   <dd data-i18n="f.devicesb">Works on Google TV and Android TV, and on Fire TV including older sticks.</dd>
 </dl>
+    <p style="margin-top: 26px; color: var(--muted); max-width: 46em;" data-i18n="iptv.visit"><strong>Visiting:</strong> your IPTV list and its guide can travel with you to a friend’s TV for 1 to 24 hours and are removed when you leave (APK 1.8.65 or later). <a href="guides/use-your-watchbridge-on-a-friends-tv.html">How it works</a>.</p>
   </div>
 </section>
 
@@ -408,31 +407,38 @@
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="./"><img src="logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline" data-i18n="ft.tagline">Your TV, your sources, your language.</p>
       <p class="legal" data-i18n="ft.legal1">WatchBridge TV is an independent automation and redirection tool. It does not host, store, distribute, or provide any movies, series, streams, channels or other audiovisual content.</p>
       <p class="legal" data-i18n="ft.legal2">Not affiliated with, sponsored by, or endorsed by Nuvio, Stremio, Plex, Jellyfin, TiviMate or any IPTV provider — those names are trademarks of their respective owners.</p>
+      <p class="foot-lang"><a data-lang-switch="es" href="/es/iptv.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">Español</a></p>
     </div>
     <div class="foot-cols">
       <div>
         <h4 data-i18n="ft.h.product">Product</h4>
         <a href="features.html" data-i18n="ft.features">Features</a>
-        <a href="iptv.html" data-i18n="ft.live">Live TV</a>
-        <a href="launchers.html" data-i18n="ft.launchers">Projectivy &amp; Monet</a>
+        <a href="iptv.html" data-i18n="ft.live">IPTV</a>
         <a href="mobile.html" data-i18n="ft.mobile">Mobile app</a>
+        <a href="pricing.html" data-i18n="ft.pricing">Pricing</a>
+        <a href="whats-new.html" data-i18n="ft.news">What’s new</a>
+        <a href="launchers.html" data-i18n="ft.launchers">Projectivy &amp; Monet</a>
         <a href="apps.html" data-i18n="ft.apps">Compatible apps</a>
-        <a href="firetv.html" data-i18n="ft.firetv">Fire TV</a>
-        <a href="guides/" data-i18n="ft.guides">Guides</a>
-        <a href="./#pricing" data-i18n="ft.pricing">Pricing</a>
       </div>
       <div>
         <h4 data-i18n="ft.h.support">Help</h4>
+        <a href="help.html" data-i18n="ft.help">Help center</a>
         <a href="install.html" data-i18n="ft.install">Install guide</a>
-        <a href="setup.html" data-i18n="ft.setup">Setup &amp; troubleshooting</a>
+        <a href="firetv.html" data-i18n="ft.firetv">Fire TV</a>
+        <a href="guides/" data-i18n="ft.guides">Guides</a>
         <a href="./#faq" data-i18n="ft.faq">FAQ</a>
         <a href="contact.html" data-i18n="ft.contact">Contact</a>
         <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener" data-i18n="ft.youtube">YouTube</a>
         <a href="privacy.html" data-i18n="ft.privacy">Privacy policy</a>
-        <a href="https://github.com/Yushetf33/WatchBridge" target="_blank" rel="noopener" data-i18n="ft.repo">Repository</a>
-        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest" target="_blank" rel="noopener" data-i18n="ft.release">Latest release</a>
+      </div>
+      <div>
+        <h4 data-i18n="ft.h.download">Download</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener" data-i18n="ft.playtv">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener" data-i18n="ft.playmobile">Google Play (phone)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener" data-i18n="ft.apktv">APK for Fire TV</a>
       </div>
     </div>
   </div>
@@ -443,37 +449,40 @@
 <script>
   tvrbApplyI18n({
       /*WBH-DICT*/
+      "hdr.home": "Inicio",
       "hdr.features": "Funciones",
-      "hdr.live": "TV en directo",
-      "hdr.launchers": "Launchers",
-      "hdr.mobile": "App móvil",
-      "hdr.install": "Instalar",
-      "hdr.guides": "Guías",
+      "hdr.live": "IPTV",
+      "hdr.mobile": "Móvil",
       "hdr.pricing": "Precio",
-      "hdr.contact": "Contacto",
-      "hdr.cta": "Conseguir WatchBridge",
+      "hdr.help": "Ayuda",
+      "hdr.cta": "Probar gratis",
       "hdr.apk": "Descargar APK",
       "ft.features": "Funciones",
-      "ft.live": "TV en directo",
-      "ft.launchers": "Projectivy y Monet",
+      "ft.live": "IPTV",
       "ft.mobile": "App móvil",
+      "ft.pricing": "Precio",
+      "ft.news": "Novedades",
+      "ft.launchers": "Projectivy y Monet",
       "ft.apps": "Apps compatibles",
+      "ft.help": "Centro de ayuda",
+      "ft.install": "Guía de instalación",
       "ft.firetv": "Fire TV",
       "ft.guides": "Guías",
-      "ft.pricing": "Precio",
-      "ft.install": "Guía de instalación",
-      "ft.setup": "Configuración y ayuda",
       "ft.faq": "Preguntas",
       "ft.contact": "Contacto",
       "ft.youtube": "YouTube",
       "ft.privacy": "Política de privacidad",
-      "ft.repo": "Repositorio",
-      "ft.release": "Última versión",
+      "ft.playtv": "Google Play (TV)",
+      "ft.playmobile": "Google Play (móvil)",
+      "ft.apktv": "APK para Fire TV",
+      "ft.tagline": "Tu TV, tus fuentes, tu idioma.",
       "ft.h.product": "Producto",
       "ft.h.support": "Ayuda",
+      "ft.h.download": "Descargar",
       "ft.legal1": "WatchBridge TV es una herramienta independiente de automatización y redirección. No aloja, almacena, distribuye ni proporciona películas, series, emisiones, canales ni ningún otro contenido audiovisual.",
       "ft.legal2": "Sin afiliación, patrocinio ni respaldo de Nuvio, Stremio, Plex, Jellyfin, TiviMate ni ningún proveedor IPTV: esos nombres son marcas de sus respectivos propietarios.",
       /*/WBH-DICT*/
+      "iptv.visit": "<strong>De visita:</strong> tu lista IPTV y su guía pueden viajar contigo a la TV de un amigo de 1 a 24 horas y se borran al salir (APK 1.8.65 o posterior). <a href=\"guides/use-your-watchbridge-on-a-friends-tv.html\">Cómo funciona</a>.",
       "nav.features": "Funciones",
       "nav.guides": "Guías",
       "ab.eyebrow": "IPTV en tu TV",
@@ -590,5 +599,5 @@
   });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=4a87214e" defer></script></body>
+<script src="/help.js?v=2933c428" defer></script></body>
 </html>

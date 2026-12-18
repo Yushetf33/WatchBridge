@@ -52,10 +52,10 @@
   .wbh-cta:hover { background: #FFE48A; color: #16120A; text-decoration: none; }
   .wbh-lang { flex-shrink: 0; display: inline-flex; align-items: center; padding: 9px 9px; border: 1px solid #4A4433; border-radius: 3px; color: #F2EDE0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
   .wbh-lang:hover { border-color: #FFD84D; color: #FFD84D; text-decoration: none; }
-  /* con menos de ~1340 px no cabe el boton del APK junto al menu (ocho enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
-  @media (max-width: 1339px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
-  /* con ocho enlaces el menu no cabe junto al logo y el boton por debajo de ~1120 px: pasa a una segunda fila con desplazamiento */
-  @media (max-width: 1149px) {
+  /* con menos de ~1100 px no cabe el boton del APK junto al menu (seis enlaces y el selector de idioma): queda el del bloque principal de cada pagina */
+  @media (max-width: 1099px) { .wbh-apk { display: none; } .wbh-cta { margin-left: auto; } }
+  /* con seis enlaces el menu no cabe junto al logo y el boton por debajo de ~900 px: pasa a una segunda fila con desplazamiento */
+  @media (max-width: 899px) {
     html { scroll-padding-top: 112px; }
     .wbh-in { flex-wrap: wrap; gap: 0 12px; padding: 10px 18px 0; min-height: 0; }
     .wbh-cta { padding: 8px 13px; font-size: 13px; }
@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/site.css?v=9">
 </head>
 <body>
 <!--WBH-->
@@ -75,17 +75,15 @@
   <div class="wbh-in">
     <a class="wbh-brand" href="/es/"><img src="/logo.png" width="30" height="30" alt=""><span>WatchBridge</span></a>
     <nav class="wbh-nav" aria-label="Main">
+      <a class="wbh-pill" href="/es/"><span>Inicio</span></a>
       <a class="wbh-pill" href="/es/features.html"><span>Funciones</span></a>
-      <a class="wbh-pill" href="/es/iptv.html" aria-current="page"><span>TV en directo</span></a>
-      <a class="wbh-pill" href="/es/launchers.html"><span>Launchers</span></a>
-      <a class="wbh-pill" href="/es/mobile.html"><span>App móvil</span></a>
-      <a class="wbh-pill" href="/es/install.html"><span>Instalar</span></a>
-      <a class="wbh-pill" href="/es/guias/"><span>Guías</span></a>
-      <a class="wbh-pill" href="/es/#pricing"><span>Precio</span></a>
-      <a class="wbh-pill" href="/es/contacto.html"><span>Contacto</span></a>
+      <a class="wbh-pill" href="/es/iptv.html" aria-current="page"><span>IPTV</span></a>
+      <a class="wbh-pill" href="/es/mobile.html"><span>Móvil</span></a>
+      <a class="wbh-pill" href="/es/precio.html"><span>Precio</span></a>
+      <a class="wbh-pill" href="/es/ayuda.html"><span>Ayuda</span></a>
     </nav>
     <a class="wbh-apk" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">Descargar APK</a>
-    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Conseguir WatchBridge</a>
+    <a class="wbh-cta" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dheader" target="_blank" rel="noopener">Probar gratis</a>
     <a class="wbh-lang" data-lang-switch="en" href="/iptv-player-comparison.html" hreflang="en" lang="en" title="View in English" aria-label="View in English" onclick="try{localStorage.setItem('wbLang','en')}catch(e){}">EN</a>
   </div>
 </header>
@@ -96,7 +94,7 @@
     <p class="kicker">Mejores reproductores IPTV · Android TV</p>
     <h1 class="h1">Mejores reproductores IPTV para Android TV: comparativa de funciones</h1>
     <p class="lede">WatchBridge TV junto a siete reproductores IPTV conocidos para Android TV y Google TV: lo que anuncia cada uno y en qué se diferencia WatchBridge.</p>
-    <p class="muted" style="margin-top: 16px; max-width: 44em;">Revisado el 12 de octubre de 2026 con la ficha de tienda o la descripción de cada app. Un guion significa que la función no se menciona en las fuentes consultadas, no que la app no pueda hacerlo.</p>
+    <p class="muted" style="margin-top: 16px; max-width: 44em;">Revisado el 12 de octubre de 2026 con la ficha de tienda o la descripción de cada app. Las cuatro últimas filas se añadieron el 18 de diciembre de 2026, tras releer ese día las fichas de Google Play (las apps con asterisco en la cabecera no se volvieron a revisar). Un guion significa que la función no se menciona en las fuentes consultadas, no que la app no pueda hacerlo.</p>
   </div>
 </section>
 
@@ -123,9 +121,15 @@
 <tr><td>Marcador en directo, goles y tarjetas mientras ves</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
 <tr><td>Envía un título del móvil a la TV</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
 <tr><td>Envía un canal de tu lista IPTV del móvil a la TV</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
-        </tbody>
+        <tr><td>Ver películas y series desde tus fuentes (complementos), dentro de la app</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
+<tr><td>Votación en grupo: los invitados eligen qué ver desde su móvil *</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
+<tr><td>Llevar tu configuración a la TV de un amigo unas horas y borrarla al salir *</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
+<tr><td>Aprende qué fuentes van bien en esa TV y las pone primero *</td><td class="wb"><span class="y" aria-label="Yes">✓</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td><td><span class="n" aria-label="Not listed">–</span></td></tr>
+</tbody>
       </table></div>
     <div class="notes">
+    <p class="play-pending">* Votación, visita y aprendizaje de fuentes están en el APK 1.8.65 o posterior y llegan a Google Play con la próxima actualización.</p>
+
       <p>La columna de WatchBridge es la de WatchBridge TV: todas las funciones marcadas están disponibles en Android TV, Google TV y Fire TV.</p>
       <p>* No está en Google Play con una ficha oficial que hayamos podido abrir; se basa en descripciones de tiendas de terceros, así que puede estar incompleto. «PiP» = imagen en imagen, una ventana pequeña flotante, que no es lo mismo que dos canales lado a lado. El catch-up depende del archivo de tu proveedor. Las apps cambian con cada actualización. Las fichas de tienda no siempre dicen en qué equipo (TV, móvil, tableta) está cada función, así que algo puede variar en Android TV.</p>
       <p>WatchBridge también incluye sus propios decodificadores de vídeo MPEG-2 y de audio MP2, así que las emisiones en esos formatos se ven y se oyen aunque el equipo no los admita de serie.</p>
@@ -154,31 +158,38 @@
   <div class="wrap foot-grid">
     <div>
       <a class="foot-brand" href="/es/"><img src="/logo.png" width="24" height="24" alt=""><span>WatchBridge</span></a>
+      <p class="foot-tagline">Tu TV, tus fuentes, tu idioma.</p>
       <p class="legal">WatchBridge TV no ofrece ni vende canales ni listas; traes las tuyas.</p>
       <p class="legal">No está afiliada, patrocinada ni respaldada por TiviMate, OTT Navigator, XCIPTV, IPTV Extreme, Sparkle TV, IPTV Smarters Pro ni Televizo; esos nombres son marcas de sus respectivos propietarios y se usan solo para identificar las apps que se comparan.</p>
+      <p class="foot-lang"><a data-lang-switch="en" href="/iptv-player-comparison.html" hreflang="en" lang="en" onclick="try{localStorage.setItem('wbLang','es')}catch(e){}">English</a></p>
     </div>
     <div class="foot-cols">
       <div>
         <h4>Producto</h4>
         <a href="/es/features.html">Funciones</a>
-        <a href="/es/iptv.html">TV en directo</a>
-        <a href="/es/launchers.html">Projectivy y Monet</a>
+        <a href="/es/iptv.html">IPTV</a>
         <a href="/es/mobile.html">App móvil</a>
+        <a href="/es/precio.html">Precio</a>
+        <a href="/es/novedades.html">Novedades</a>
+        <a href="/es/launchers.html">Projectivy y Monet</a>
         <a href="/es/apps.html">Apps compatibles</a>
-        <a href="/es/firetv.html">Fire TV</a>
-        <a href="/es/guias/">Guías</a>
-        <a href="/es/#pricing">Precio</a>
       </div>
       <div>
         <h4>Ayuda</h4>
+        <a href="/es/ayuda.html">Centro de ayuda</a>
         <a href="/es/install.html">Guía de instalación</a>
-        <a href="/es/setup.html">Configuración y ayuda</a>
+        <a href="/es/firetv.html">Fire TV</a>
+        <a href="/es/guias/">Guías</a>
         <a href="/es/#faq">Preguntas</a>
         <a href="/es/contacto.html">Contacto</a>
         <a href="https://www.youtube.com/@WatchBridgeTv" target="_blank" rel="noopener">YouTube</a>
-        <a href="/privacy.html">Política de privacidad</a>
-        <a href="https://github.com/Yushetf33/WatchBridge" target="_blank" rel="noopener">Repositorio</a>
-        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest" target="_blank" rel="noopener">Última versión</a>
+        <a href="/es/privacidad.html">Política de privacidad</a>
+      </div>
+      <div>
+        <h4>Descargar</h4>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (TV)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dfooter" target="_blank" rel="noopener">Google Play (móvil)</a>
+        <a href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" target="_blank" rel="noopener">APK para Fire TV</a>
       </div>
     </div>
   </div>
@@ -192,4 +203,4 @@
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;53bb5b5a12a24a2bbaf49ec038bedac7&quot;}"></script><!-- End Cloudflare Web Analytics -->
 
 
-<script src="/help.js?v=4a87214e" defer></script></body></html>
+<script src="/help.js?v=2933c428" defer></script></body></html>
