@@ -39,7 +39,9 @@
   .card .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .card .info { padding: 14px 16px 16px; }
   .card .kind { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
-  .card .name { font-size: 22px; font-weight: 700; margin: 2px 0 6px; line-height: 1.2; }
+  .card .name { font-size: 22px; font-weight: 700; margin: 2px 0 4px; line-height: 1.2; }
+  .card .meta { font-size: 15px; margin: 0 0 8px; color: #e8ebf0; }
+  .card .meta b { color: #f5b544; font-weight: 700; }
   .card .over { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; max-height: 4.2em; overflow: hidden; }
   .stamp { position: absolute; top: 16px; padding: 6px 14px; border: 3px solid; border-radius: 10px; font-weight: 800; font-size: 22px; opacity: 0; transform: rotate(-8deg); background: rgba(0,0,0,.35); }
   .stamp.y { left: 14px; color: var(--yes); } .stamp.n { right: 14px; color: var(--no); transform: rotate(8deg); }
@@ -82,7 +84,7 @@
     <div class="bar" aria-hidden="true"><i id="fill"></i></div>
     <div class="card" id="card">
       <div class="pwrap"><img class="poster" id="poster" alt="" referrerpolicy="no-referrer" draggable="false"></div>
-      <div class="info"><div class="kind" id="kind"></div><div class="name" id="cname"></div><p class="over" id="over"></p></div>
+      <div class="info"><div class="kind" id="kind"></div><div class="name" id="cname"></div><div class="meta" id="meta"></div><p class="over" id="over"></p></div>
       <span class="stamp y" id="stY"></span><span class="stamp n" id="stN"></span>
     </div>
     <div class="votes">
@@ -231,8 +233,13 @@
     $('back').style.visibility = state.i > 0 ? 'visible' : 'hidden';
     var p = $('poster'); p.style.visibility = c.poster ? 'visible' : 'hidden'; p.onerror = function () { p.style.visibility = 'hidden'; };
     if (c.poster) p.src = c.poster; else p.removeAttribute('src');
-    $('kind').textContent = (c.type === 'tv' ? t.series : t.movie) + (c.year ? ' · ' + c.year : '');
+    $('kind').textContent = c.type === 'tv' ? t.series : t.movie;
     $('cname').textContent = c.title; $('over').textContent = c.overview || '';
+    // Ano y puntuacion de TMDb, bien visibles bajo el titulo (la puntuacion solo si el servidor la trae)
+    var meta = $('meta'); meta.textContent = '';
+    if (c.year) meta.appendChild(document.createTextNode(c.year));
+    if (c.rating) { if (c.year) meta.appendChild(document.createTextNode('  ·  ')); var star = document.createElement('b'); star.textContent = '★ ' + Number(c.rating).toFixed(1); meta.appendChild(star); }
+    meta.hidden = !meta.firstChild;
     var el = $('card'); el.style.transition = 'none'; el.style.transform = ''; el.style.opacity = '1'; $('stY').style.opacity = 0; $('stN').style.opacity = 0;
     busy = false;
   }
