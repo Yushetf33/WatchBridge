@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WatchBridge</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo-180.png">
+<style>
+  :root { --bg:#0B0D12; --fg:#F2F4F8; --muted:#A9B0C0; --accent:#FFD84D; --panel:#161A24; --yes:#2FBF71; --no:#E5484D; --meh:#5B8DEF; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
+  main { max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 26px; line-height: 1.15; margin: 6px 0 8px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p { line-height: 1.45; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .note { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 14px 0 0; }
+  .note a { color: var(--muted); }
+  label { display: block; font-weight: 600; margin: 0 0 6px; }
+  input { width: 100%; font: inherit; font-size: 18px; color: var(--fg); background: var(--panel); border: 2px solid #2A3042; border-radius: 12px; padding: 14px; }
+  input:focus { outline: none; border-color: var(--accent); }
+  #code { text-transform: uppercase; letter-spacing: 4px; text-align: center; }
+  button, .btn { appearance: none; border: 0; border-radius: 14px; padding: 16px 18px; min-height: 56px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; text-decoration: none; text-align: center; display: inline-block; color: var(--fg); background: #2A3042; }
+  .primary { background: var(--accent); color: #1a1500; width: 100%; margin-top: 16px; }
+  button:disabled { opacity: .5; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .progress { color: var(--muted); font-size: 14px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  .progress button { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+  .bar { height: 4px; background: #232838; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+  .card { position: relative; background: var(--panel); border-radius: 20px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: transform .18s, opacity .18s; }
+  .card .pwrap { position: relative; width: 100%; aspect-ratio: 2 / 3; max-height: 50vh; background: #232838; overflow: hidden; }
+  .card .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .info { padding: 14px 16px 16px; }
+  .card .kind { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .name { font-size: 22px; font-weight: 700; margin: 2px 0 6px; line-height: 1.2; }
+  .card .over { color: var(--muted); font-size: 14px; line-height: 1.4; margin: 0; max-height: 4.2em; overflow: hidden; }
+  .stamp { position: absolute; top: 16px; padding: 6px 14px; border: 3px solid; border-radius: 10px; font-weight: 800; font-size: 22px; opacity: 0; transform: rotate(-8deg); background: rgba(0,0,0,.35); }
+  .stamp.y { left: 14px; color: var(--yes); } .stamp.n { right: 14px; color: var(--no); transform: rotate(8deg); }
+  .votes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .votes button { padding: 14px 6px; font-size: 16px; }
+  .votes .y { background: var(--yes); color: #04210f; } .votes .n { background: var(--no); color: #2b0507; } .votes .m { background: var(--meh); color: #08122b; }
+  .votes span { display: block; font-size: 24px; line-height: 1.1; }
+  .panel { background: var(--panel); border-radius: 16px; padding: 18px; margin-top: 22px; }
+  .panel p { color: var(--muted); margin: 0 0 12px; }
+  #msg { padding: 28px 0; text-align: center; color: var(--muted); line-height: 1.5; font-size: 17px; }
+  #net { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); background: #3A2A0A; color: #FFD84D; border-radius: 12px; padding: 10px 14px; text-align: center; font-size: 14px; }
+  .win { text-align: center; } .win img { max-width: 240px; margin: 0 auto; }
+  .tie { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0 0; }
+  .tie div { width: 30%; min-width: 96px; max-width: 140px; font-size: 13px; }
+  .tie img, .win img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; background: #232838; display: block; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .card, .bar i { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+  <div id="msg" role="status" hidden></div>
+
+  <section id="vCode" hidden>
+    <label for="code" id="codeLead"></label>
+    <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text">
+    <button class="primary" id="codeBtn" type="button"></button>
+  </section>
+
+  <section id="vJoin" hidden>
+    <label for="name" id="nameLabel"></label>
+    <input id="name" maxlength="24" autocomplete="off" enterkeyhint="go">
+    <button class="primary" id="start" type="button"></button>
+  </section>
+
+  <section id="vVote" hidden>
+    <div class="progress"><span id="count" aria-live="polite"></span><button id="back" type="button"></button></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <div class="card" id="card">
+      <div class="pwrap"><img class="poster" id="poster" alt="" referrerpolicy="no-referrer" draggable="false"></div>
+      <div class="info"><div class="kind" id="kind"></div><div class="name" id="cname"></div><p class="over" id="over"></p></div>
+      <span class="stamp y" id="stY"></span><span class="stamp n" id="stN"></span>
+    </div>
+    <div class="votes">
+      <button class="n" id="vNo" type="button"><span>👎</span><b id="tNo"></b></button>
+      <button class="m" id="vMeh" type="button"><span>🤷</span><b id="tMeh"></b></button>
+      <button class="y" id="vYes" type="button"><span>👍</span><b id="tYes"></b></button>
+    </div>
+  </section>
+
+  <section id="vDone" hidden>
+    <h2 id="doneTitle"></h2>
+    <p class="lead" id="doneText"></p>
+  </section>
+
+  <section id="vResult" hidden>
+    <h2 id="resTitle"></h2>
+    <div class="win" id="winner" hidden></div>
+    <div id="tied" hidden><p class="lead" id="tieText"></p><div class="tie" id="tieList"></div></div>
+  </section>
+
+  <section class="panel" id="mobile" hidden>
+    <h2 id="mt"></h2>
+    <p id="mx"></p>
+    <a class="btn" id="mb" href="/mobile.html"></a>
+  </section>
+
+  <p class="note" id="privacy"></p>
+  <p class="note"><a id="policy" href="/privacy.html"></a></p>
+</main>
+<div id="net" role="status" hidden></div>
+<script>
+(function () {
+  var DICT = {"en":{"title":"What shall we watch?","joinLead":"Choose a name (optional) and vote on a few titles. It takes about a minute.","nameLabel":"Your name","namePh":"Optional","start":"Start voting","codeTitle":"Join a room","codeLead":"Type the code shown on the TV.","codePh":"6 characters","codeBtn":"Continue","yes":"Yes","meh":"Don't mind","no":"No","back":"Back","progress":"{0} of {1}","movie":"Movie","series":"Series","doneTitle":"Done, thanks!","doneText":"Waiting for the host to close the voting. Keep this page open: the result will appear here.","resultTitle":"Tonight's pick","tieText":"It's a tie. The host will choose between:","chosenText":"The host chose:","gone":"This room is closed or has expired.","joinClosed":"Guests can no longer join this room.","full":"This room is full.","error":"Something went wrong. Try again.","badCode":"That code doesn't look right.","offline":"No connection. Retrying…","mobileTitle":"Like it? Take WatchBridge with you","mobileText":"WatchBridge Mobile keeps your list and sends titles to your TV.","mobileBtn":"Get WatchBridge Mobile","privacy":"Your name and votes are kept only while the room is open and are deleted when it closes or expires. No account, email or cookies.","policy":"Privacy policy","hostLabel":"Host"},"es":{"title":"¿Qué vemos hoy?","joinLead":"Elige un nombre (opcional) y vota unos cuantos títulos. Es cosa de un minuto.","nameLabel":"Tu nombre","namePh":"Opcional","start":"Empezar a votar","codeTitle":"Entrar en una sala","codeLead":"Escribe el código que sale en la tele.","codePh":"6 caracteres","codeBtn":"Continuar","yes":"Sí","meh":"Me da igual","no":"No","back":"Atrás","progress":"{0} de {1}","movie":"Película","series":"Serie","doneTitle":"¡Listo, gracias!","doneText":"Esperando a que el anfitrión cierre la votación. Deja esta página abierta: aquí aparecerá el resultado.","resultTitle":"La elegida de hoy","tieText":"Hay empate. El anfitrión elegirá entre:","chosenText":"El anfitrión ha elegido:","gone":"Esta sala está cerrada o ha caducado.","joinClosed":"Ya no se puede entrar en esta sala.","full":"Esta sala está llena.","error":"Algo ha fallado. Inténtalo de nuevo.","badCode":"Ese código no parece correcto.","offline":"Sin conexión. Reintentando…","mobileTitle":"¿Te ha gustado? Llévate WatchBridge","mobileText":"WatchBridge Mobile guarda tu lista y envía títulos a tu tele.","mobileBtn":"Conseguir WatchBridge Mobile","privacy":"Tu nombre y tus votos solo se guardan mientras la sala está abierta y se borran al cerrarse o caducar. Sin cuenta, correo ni cookies.","policy":"Política de privacidad","hostLabel":"Anfitrión"},"fr":{"title":"On regarde quoi ?","joinLead":"Choisissez un prénom (facultatif) et votez pour quelques titres. Cela prend environ une minute.","nameLabel":"Votre prénom","namePh":"Facultatif","start":"Commencer à voter","codeTitle":"Rejoindre une salle","codeLead":"Saisissez le code affiché sur la télé.","codePh":"6 caractères","codeBtn":"Continuer","yes":"Oui","meh":"Peu importe","no":"Non","back":"Retour","progress":"{0} sur {1}","movie":"Film","series":"Série","doneTitle":"C’est fait, merci !","doneText":"En attente que l’hôte clôture le vote. Laissez cette page ouverte : le résultat s’affichera ici.","resultTitle":"Le choix de ce soir","tieText":"Égalité. L’hôte choisira entre :","chosenText":"L’hôte a choisi :","gone":"Cette salle est fermée ou a expiré.","joinClosed":"Il n’est plus possible de rejoindre cette salle.","full":"Cette salle est pleine.","error":"Un problème est survenu. Réessayez.","badCode":"Ce code ne semble pas correct.","offline":"Pas de connexion. Nouvelle tentative…","mobileTitle":"Ça vous a plu ? Emportez WatchBridge","mobileText":"WatchBridge Mobile garde votre liste et envoie des titres à votre télé.","mobileBtn":"Obtenir WatchBridge Mobile","privacy":"Votre prénom et vos votes ne sont conservés que tant que la salle est ouverte et sont supprimés à sa fermeture ou à son expiration. Ni compte, ni e-mail, ni cookies.","policy":"Politique de confidentialité","hostLabel":"Hôte"},"de":{"title":"Was schauen wir heute?","joinLead":"Wähle einen Namen (optional) und stimme über ein paar Titel ab. Das dauert etwa eine Minute.","nameLabel":"Dein Name","namePh":"Optional","start":"Abstimmen","codeTitle":"Raum beitreten","codeLead":"Gib den Code ein, der auf dem Fernseher steht.","codePh":"6 Zeichen","codeBtn":"Weiter","yes":"Ja","meh":"Egal","no":"Nein","back":"Zurück","progress":"{0} von {1}","movie":"Film","series":"Serie","doneTitle":"Fertig, danke!","doneText":"Wir warten, bis der Gastgeber die Abstimmung beendet. Lass diese Seite offen: Das Ergebnis erscheint hier.","resultTitle":"Die Wahl für heute","tieText":"Gleichstand. Der Gastgeber wählt zwischen:","chosenText":"Der Gastgeber hat gewählt:","gone":"Dieser Raum ist geschlossen oder abgelaufen.","joinClosed":"Diesem Raum kann man nicht mehr beitreten.","full":"Dieser Raum ist voll.","error":"Etwas ist schiefgelaufen. Versuche es noch einmal.","badCode":"Dieser Code scheint nicht zu stimmen.","offline":"Keine Verbindung. Neuer Versuch …","mobileTitle":"Gefällt dir das? Nimm WatchBridge mit","mobileText":"WatchBridge Mobile speichert deine Liste und schickt Titel an deinen Fernseher.","mobileBtn":"WatchBridge Mobile holen","privacy":"Dein Name und deine Stimmen werden nur gespeichert, solange der Raum offen ist, und beim Schließen oder Ablaufen gelöscht. Kein Konto, keine E-Mail, keine Cookies.","policy":"Datenschutzerklärung","hostLabel":"Gastgeber"},"it":{"title":"Cosa guardiamo?","joinLead":"Scegli un nome (facoltativo) e vota qualche titolo. Ci vuole circa un minuto.","nameLabel":"Il tuo nome","namePh":"Facoltativo","start":"Inizia a votare","codeTitle":"Entra in una stanza","codeLead":"Scrivi il codice mostrato sulla TV.","codePh":"6 caratteri","codeBtn":"Continua","yes":"Sì","meh":"Per me è uguale","no":"No","back":"Indietro","progress":"{0} di {1}","movie":"Film","series":"Serie","doneTitle":"Fatto, grazie!","doneText":"In attesa che l’ospitante chiuda la votazione. Lascia aperta questa pagina: il risultato comparirà qui.","resultTitle":"La scelta di stasera","tieText":"Pareggio. L’ospitante sceglierà tra:","chosenText":"L’ospitante ha scelto:","gone":"Questa stanza è chiusa o scaduta.","joinClosed":"Non si può più entrare in questa stanza.","full":"Questa stanza è piena.","error":"Qualcosa è andato storto. Riprova.","badCode":"Quel codice non sembra corretto.","offline":"Nessuna connessione. Nuovo tentativo…","mobileTitle":"Ti è piaciuto? Porta con te WatchBridge","mobileText":"WatchBridge Mobile conserva la tua lista e invia titoli alla tua TV.","mobileBtn":"Scarica WatchBridge Mobile","privacy":"Il tuo nome e i tuoi voti vengono conservati solo finché la stanza è aperta e vengono eliminati alla chiusura o alla scadenza. Nessun account, e-mail o cookie.","policy":"Informativa sulla privacy","hostLabel":"Ospitante"},"pt":{"title":"O que vamos ver hoje?","joinLead":"Escolha um nome (opcional) e vote em alguns títulos. Leva cerca de um minuto.","nameLabel":"Seu nome","namePh":"Opcional","start":"Começar a votar","codeTitle":"Entrar numa sala","codeLead":"Digite o código que aparece na TV.","codePh":"6 caracteres","codeBtn":"Continuar","yes":"Sim","meh":"Tanto faz","no":"Não","back":"Voltar","progress":"{0} de {1}","movie":"Filme","series":"Série","doneTitle":"Pronto, obrigado!","doneText":"Aguardando o anfitrião encerrar a votação. Deixe esta página aberta: o resultado aparecerá aqui.","resultTitle":"A escolha de hoje","tieText":"Empate. O anfitrião vai escolher entre:","chosenText":"O anfitrião escolheu:","gone":"Esta sala foi fechada ou expirou.","joinClosed":"Não é mais possível entrar nesta sala.","full":"Esta sala está cheia.","error":"Algo deu errado. Tente novamente.","badCode":"Esse código não parece correto.","offline":"Sem conexão. Tentando de novo…","mobileTitle":"Gostou? Leve o WatchBridge com você","mobileText":"O WatchBridge Mobile guarda sua lista e envia títulos para a sua TV.","mobileBtn":"Baixar o WatchBridge Mobile","privacy":"Seu nome e seus votos só ficam guardados enquanto a sala estiver aberta e são apagados quando ela fechar ou expirar. Sem conta, e-mail nem cookies.","policy":"Política de privacidade","hostLabel":"Anfitrião"},"nl":{"title":"Wat kijken we vandaag?","joinLead":"Kies een naam (optioneel) en stem op een paar titels. Het duurt ongeveer een minuut.","nameLabel":"Je naam","namePh":"Optioneel","start":"Begin met stemmen","codeTitle":"Doe mee aan een ruimte","codeLead":"Typ de code die op de tv staat.","codePh":"6 tekens","codeBtn":"Verder","yes":"Ja","meh":"Maakt niet uit","no":"Nee","back":"Terug","progress":"{0} van {1}","movie":"Film","series":"Serie","doneTitle":"Klaar, bedankt!","doneText":"We wachten tot de gastheer de stemming sluit. Laat deze pagina openstaan: de uitslag verschijnt hier.","resultTitle":"De keuze van vanavond","tieText":"Gelijkspel. De gastheer kiest tussen:","chosenText":"De gastheer koos:","gone":"Deze ruimte is gesloten of verlopen.","joinClosed":"Je kunt niet meer meedoen aan deze ruimte.","full":"Deze ruimte is vol.","error":"Er ging iets mis. Probeer het opnieuw.","badCode":"Die code lijkt niet te kloppen.","offline":"Geen verbinding. Opnieuw proberen…","mobileTitle":"Bevalt het? Neem WatchBridge mee","mobileText":"WatchBridge Mobile bewaart je lijst en stuurt titels naar je tv.","mobileBtn":"WatchBridge Mobile downloaden","privacy":"Je naam en stemmen worden alleen bewaard zolang de ruimte open is en verwijderd zodra die sluit of verloopt. Geen account, e-mail of cookies.","policy":"Privacybeleid","hostLabel":"Gastheer"},"pl":{"title":"Co oglądamy?","joinLead":"Wybierz imię (opcjonalnie) i zagłosuj na kilka tytułów. To zajmie około minuty.","nameLabel":"Twoje imię","namePh":"Opcjonalnie","start":"Zacznij głosować","codeTitle":"Dołącz do pokoju","codeLead":"Wpisz kod widoczny na telewizorze.","codePh":"6 znaków","codeBtn":"Dalej","yes":"Tak","meh":"Wszystko jedno","no":"Nie","back":"Wstecz","progress":"{0} z {1}","movie":"Film","series":"Serial","doneTitle":"Gotowe, dzięki!","doneText":"Czekamy, aż gospodarz zakończy głosowanie. Zostaw tę stronę otwartą: wynik pojawi się tutaj.","resultTitle":"Wybór na dziś","tieText":"Remis. Gospodarz wybierze spośród:","chosenText":"Gospodarz wybrał:","gone":"Ten pokój jest zamknięty lub wygasł.","joinClosed":"Nie można już dołączyć do tego pokoju.","full":"Ten pokój jest pełny.","error":"Coś poszło nie tak. Spróbuj ponownie.","badCode":"Ten kod wygląda na nieprawidłowy.","offline":"Brak połączenia. Ponawiam próbę…","mobileTitle":"Podoba się? Zabierz WatchBridge ze sobą","mobileText":"WatchBridge Mobile zapamiętuje Twoją listę i wysyła tytuły na telewizor.","mobileBtn":"Pobierz WatchBridge Mobile","privacy":"Twoje imię i głosy są przechowywane tylko, dopóki pokój jest otwarty, i usuwane po jego zamknięciu lub wygaśnięciu. Bez konta, e-maila i plików cookie.","policy":"Polityka prywatności","hostLabel":"Gospodarz"},"tr":{"title":"Bugün ne izleyelim?","joinLead":"Bir ad seçin (isteğe bağlı) ve birkaç yapıma oy verin. Yaklaşık bir dakika sürer.","nameLabel":"Adınız","namePh":"İsteğe bağlı","start":"Oy vermeye başla","codeTitle":"Bir odaya katılın","codeLead":"Televizyonda görünen kodu yazın.","codePh":"6 karakter","codeBtn":"Devam","yes":"Evet","meh":"Fark etmez","no":"Hayır","back":"Geri","progress":"{0} / {1}","movie":"Film","series":"Dizi","doneTitle":"Tamam, teşekkürler!","doneText":"Ev sahibinin oylamayı kapatması bekleniyor. Bu sayfayı açık bırakın: sonuç burada görünecek.","resultTitle":"Bu akşamın seçimi","tieText":"Berabere. Ev sahibi şunlar arasından seçecek:","chosenText":"Ev sahibi şunu seçti:","gone":"Bu oda kapatıldı veya süresi doldu.","joinClosed":"Bu odaya artık katılınamıyor.","full":"Bu oda dolu.","error":"Bir şeyler ters gitti. Lütfen tekrar deneyin.","badCode":"Bu kod doğru görünmüyor.","offline":"Bağlantı yok. Yeniden deneniyor…","mobileTitle":"Beğendiniz mi? WatchBridge’i yanınıza alın","mobileText":"WatchBridge Mobile listenizi saklar ve yapımları televizyonunuza gönderir.","mobileBtn":"WatchBridge Mobile’ı edinin","privacy":"Adınız ve oyleriniz yalnızca oda açıkken saklanır; oda kapandığında veya süresi dolduğunda silinir. Hesap, e-posta veya çerez yoktur.","policy":"Gizlilik politikası","hostLabel":"Ev sahibi"},"ro":{"title":"Ce ne uităm azi?","joinLead":"Alege un nume (opțional) și votează câteva titluri. Durează cam un minut.","nameLabel":"Numele tău","namePh":"Opțional","start":"Începe votarea","codeTitle":"Intră într-o cameră","codeLead":"Scrie codul afișat pe televizor.","codePh":"6 caractere","codeBtn":"Continuă","yes":"Da","meh":"Îmi e totuna","no":"Nu","back":"Înapoi","progress":"{0} din {1}","movie":"Film","series":"Serial","doneTitle":"Gata, mulțumim!","doneText":"Așteptăm ca gazda să închidă votul. Lasă această pagină deschisă: rezultatul va apărea aici.","resultTitle":"Alegerea de azi","tieText":"Egalitate. Gazda va alege dintre:","chosenText":"Gazda a ales:","gone":"Această cameră este închisă sau a expirat.","joinClosed":"Nu se mai poate intra în această cameră.","full":"Această cameră este plină.","error":"Ceva nu a mers. Încearcă din nou.","badCode":"Codul nu pare corect.","offline":"Fără conexiune. Se reîncearcă…","mobileTitle":"Ți-a plăcut? Ia WatchBridge cu tine","mobileText":"WatchBridge Mobile îți păstrează lista și trimite titluri pe televizor.","mobileBtn":"Descarcă WatchBridge Mobile","privacy":"Numele tău și voturile tale se păstrează doar cât camera este deschisă și se șterg la închidere sau expirare. Fără cont, e-mail sau cookie-uri.","policy":"Politica de confidențialitate","hostLabel":"Gazdă"},"ru":{"title":"Что посмотрим сегодня?","joinLead":"Выберите имя (необязательно) и проголосуйте за несколько фильмов и сериалов. Это займёт около минуты.","nameLabel":"Ваше имя","namePh":"Необязательно","start":"Начать голосование","codeTitle":"Войти в комнату","codeLead":"Введите код, показанный на телевизоре.","codePh":"6 символов","codeBtn":"Продолжить","yes":"Да","meh":"Всё равно","no":"Нет","back":"Назад","progress":"{0} из {1}","movie":"Фильм","series":"Сериал","doneTitle":"Готово, спасибо!","doneText":"Ждём, пока хозяин завершит голосование. Оставьте эту страницу открытой: результат появится здесь.","resultTitle":"Выбор на сегодня","tieText":"Ничья. Хозяин выберет из:","chosenText":"Хозяин выбрал:","gone":"Эта комната закрыта или срок её действия истёк.","joinClosed":"В эту комнату больше нельзя войти.","full":"Эта комната заполнена.","error":"Что-то пошло не так. Попробуйте ещё раз.","badCode":"Этот код выглядит неверным.","offline":"Нет соединения. Повторяем попытку…","mobileTitle":"Понравилось? Возьмите WatchBridge с собой","mobileText":"WatchBridge Mobile хранит ваш список и отправляет фильмы на телевизор.","mobileBtn":"Скачать WatchBridge Mobile","privacy":"Ваше имя и голоса хранятся только пока комната открыта и удаляются при её закрытии или истечении срока. Без аккаунта, почты и cookie.","policy":"Политика конфиденциальности","hostLabel":"Хозяин"},"el":{"title":"Τι βλέπουμε σήμερα;","joinLead":"Διαλέξτε ένα όνομα (προαιρετικά) και ψηφίστε μερικούς τίτλους. Θα πάρει περίπου ένα λεπτό.","nameLabel":"Το όνομά σας","namePh":"Προαιρετικό","start":"Έναρξη ψηφοφορίας","codeTitle":"Είσοδος σε δωμάτιο","codeLead":"Πληκτρολογήστε τον κωδικό που φαίνεται στην τηλεόραση.","codePh":"6 χαρακτήρες","codeBtn":"Συνέχεια","yes":"Ναι","meh":"Μου είναι αδιάφορο","no":"Όχι","back":"Πίσω","progress":"{0} από {1}","movie":"Ταινία","series":"Σειρά","doneTitle":"Έτοιμο, ευχαριστούμε!","doneText":"Περιμένουμε τον οικοδεσπότη να κλείσει την ψηφοφορία. Αφήστε αυτή τη σελίδα ανοιχτή: το αποτέλεσμα θα εμφανιστεί εδώ.","resultTitle":"Η επιλογή της βραδιάς","tieText":"Ισοπαλία. Ο οικοδεσπότης θα διαλέξει ανάμεσα σε:","chosenText":"Ο οικοδεσπότης επέλεξε:","gone":"Αυτό το δωμάτιο έχει κλείσει ή έχει λήξει.","joinClosed":"Δεν μπορείτε πλέον να μπείτε σε αυτό το δωμάτιο.","full":"Αυτό το δωμάτιο είναι γεμάτο.","error":"Κάτι πήγε στραβά. Δοκιμάστε ξανά.","badCode":"Αυτός ο κωδικός δεν φαίνεται σωστός.","offline":"Χωρίς σύνδεση. Νέα προσπάθεια…","mobileTitle":"Σας άρεσε; Πάρτε το WatchBridge μαζί σας","mobileText":"Το WatchBridge Mobile κρατά τη λίστα σας και στέλνει τίτλους στην τηλεόρασή σας.","mobileBtn":"Λήψη του WatchBridge Mobile","privacy":"Το όνομα και οι ψήφοι σας διατηρούνται μόνο όσο το δωμάτιο είναι ανοιχτό και διαγράφονται όταν κλείσει ή λήξει. Χωρίς λογαριασμό, email ή cookies.","policy":"Πολιτική απορρήτου","hostLabel":"Οικοδεσπότης"},"sv":{"title":"Vad ska vi titta på?","joinLead":"Välj ett namn (valfritt) och rösta på några titlar. Det tar ungefär en minut.","nameLabel":"Ditt namn","namePh":"Valfritt","start":"Börja rösta","codeTitle":"Gå med i ett rum","codeLead":"Skriv koden som visas på tv:n.","codePh":"6 tecken","codeBtn":"Fortsätt","yes":"Ja","meh":"Spelar ingen roll","no":"Nej","back":"Tillbaka","progress":"{0} av {1}","movie":"Film","series":"Serie","doneTitle":"Klart, tack!","doneText":"Väntar på att värden ska avsluta omröstningen. Låt den här sidan vara öppen: resultatet visas här.","resultTitle":"Kvällens val","tieText":"Lika. Värden väljer mellan:","chosenText":"Värden valde:","gone":"Det här rummet är stängt eller har gått ut.","joinClosed":"Det går inte längre att gå med i det här rummet.","full":"Det här rummet är fullt.","error":"Något gick fel. Försök igen.","badCode":"Koden verkar inte stämma.","offline":"Ingen anslutning. Försöker igen…","mobileTitle":"Gillade du det? Ta med WatchBridge","mobileText":"WatchBridge Mobile sparar din lista och skickar titlar till din tv.","mobileBtn":"Skaffa WatchBridge Mobile","privacy":"Ditt namn och dina röster sparas bara medan rummet är öppet och raderas när det stängs eller går ut. Inget konto, ingen e-post och inga cookies.","policy":"Integritetspolicy","hostLabel":"Värd"},"cs":{"title":"Na co se podíváme?","joinLead":"Zvolte si jméno (nepovinné) a hlasujte o několika titulech. Zabere to asi minutu.","nameLabel":"Vaše jméno","namePh":"Nepovinné","start":"Začít hlasovat","codeTitle":"Vstoupit do místnosti","codeLead":"Zadejte kód zobrazený na televizi.","codePh":"6 znaků","codeBtn":"Pokračovat","yes":"Ano","meh":"Je mi to jedno","no":"Ne","back":"Zpět","progress":"{0} z {1}","movie":"Film","series":"Seriál","doneTitle":"Hotovo, děkujeme!","doneText":"Čekáme, až hostitel hlasování ukončí. Nechte tuto stránku otevřenou: výsledek se zobrazí tady.","resultTitle":"Dnešní výběr","tieText":"Remíza. Hostitel vybere z:","chosenText":"Hostitel vybral:","gone":"Tato místnost je zavřená nebo vypršela.","joinClosed":"Do této místnosti už nelze vstoupit.","full":"Tato místnost je plná.","error":"Něco se nepovedlo. Zkuste to znovu.","badCode":"Tento kód nevypadá správně.","offline":"Žádné připojení. Zkouším znovu…","mobileTitle":"Líbilo se vám to? Vezměte si WatchBridge s sebou","mobileText":"WatchBridge Mobile uchová váš seznam a posílá tituly do vaší televize.","mobileBtn":"Získat WatchBridge Mobile","privacy":"Vaše jméno a hlasy se uchovávají jen po dobu, kdy je místnost otevřená, a po jejím zavření nebo vypršení se smažou. Bez účtu, e-mailu a cookies.","policy":"Zásady ochrany osobních údajů","hostLabel":"Hostitel"}};
+  var API = window.WB_API || 'https://tvbridge-backend.vercel.app/api/room';
+  function $(id) { return document.getElementById(id); }
+  function fmt(s) { var a = arguments; return s.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); }
+
+  var lang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var t = DICT[lang] || DICT.en;
+  document.documentElement.lang = DICT[lang] ? lang : 'en';
+  document.title = 'WatchBridge — ' + t.title;
+  $('title').textContent = t.title; $('lead').textContent = t.joinLead;
+  $('codeLead').textContent = t.codeLead; $('code').placeholder = t.codePh; $('codeBtn').textContent = t.codeBtn;
+  $('nameLabel').textContent = t.nameLabel; $('name').placeholder = t.namePh; $('start').textContent = t.start;
+  $('back').textContent = '← ' + t.back; $('tYes').textContent = t.yes; $('tMeh').textContent = t.meh; $('tNo').textContent = t.no;
+  $('stY').textContent = t.yes; $('stN').textContent = t.no;
+  $('doneTitle').textContent = t.doneTitle; $('doneText').textContent = t.doneText; $('resTitle').textContent = t.resultTitle;
+  $('tieText').textContent = t.tieText;
+  $('mt').textContent = t.mobileTitle; $('mx').textContent = t.mobileText; $('mb').textContent = t.mobileBtn;
+  $('privacy').textContent = t.privacy; $('policy').textContent = t.policy;
+  if (lang === 'es') { $('mb').href = '/es/mobile.html'; }
+
+  var VIEWS = ['vCode', 'vJoin', 'vVote', 'vDone', 'vResult'];
+  function show(id) {
+    VIEWS.forEach(function (v) { $(v).hidden = v !== id; });
+    $('msg').hidden = true;
+    $('lead').hidden = id !== 'vJoin' && id !== 'vCode';
+    $('lead').textContent = id === 'vCode' ? '' : t.joinLead;
+    $('mobile').hidden = id !== 'vResult' && id !== 'vDone';
+  }
+  function message(text) {
+    VIEWS.forEach(function (v) { $(v).hidden = true; });
+    $('lead').hidden = true; $('mobile').hidden = true;
+    var m = $('msg'); m.hidden = false; m.textContent = text;
+  }
+  function net(on) { var n = $('net'); n.hidden = !on; if (on) n.textContent = t.offline; }
+
+  // ---- Llamadas al servidor (con un par de reintentos si no hay red) ----
+  function post(body, tries) {
+    tries = tries || 3;
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined, referrerPolicy: 'no-referrer', credentials: 'omit' })
+      .then(function (r) { if (timer) clearTimeout(timer); net(false); return r.json().then(function (j) { j.http = r.status; return j; }); })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        net(true);
+        if (tries <= 1) return { ok: false, reason: 'network', http: 0 };
+        return new Promise(function (ok) { setTimeout(ok, 2500); }).then(function () { return post(body, tries - 1); });
+      });
+  }
+
+  var room = (location.hash || '').replace(/^#/, '');
+  var state = { guestId: null, name: '', votes: {}, i: 0 };
+  var cards = [];
+  var storeKey = null;
+  function save() { try { sessionStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {} }
+  function load() { try { var s = JSON.parse(sessionStorage.getItem(storeKey)); if (s && s.guestId) state = s; } catch (e) {} }
+
+  // ---- Sin enlace: se teclea el codigo de la sala ----
+  function askCode() {
+    show('vCode'); $('code').focus();
+    function go() {
+      $('codeBtn').disabled = true;
+      post({ op: 'resolve', code: $('code').value }, 2).then(function (r) {
+        $('codeBtn').disabled = false;
+        if (r.ok && r.room) { location.hash = r.room; room = r.room; start(); }
+        else if (r.http === 400) message2(t.badCode);
+        else if (r.http === 404) message2(t.gone);
+        else message2(t.error);
+      });
+    }
+    function message2(text) { var m = $('msg'); m.hidden = false; m.textContent = text; }
+    $('codeBtn').onclick = go;
+    $('code').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+  }
+
+  function start() {
+    if (!/^[A-Za-z0-9_-]{32}$/.test(room)) { askCode(); return; }
+    storeKey = 'wb_room_' + room.slice(0, 12);
+    load();
+    post({ op: 'peek', room: room }).then(function (r) {
+      if (r.http === 404) return message(t.gone);
+      if (!r.ok) return message(t.error);
+      cards = r.cards || [];
+      if (r.status === 'done') return finished(r);
+      if (state.guestId) return resume(r);
+      if (!r.joinOpen) return message(t.joinClosed);
+      show('vJoin');
+    });
+  }
+  $('start').onclick = function () {
+    $('start').disabled = true;
+    post({ op: 'join', room: room, name: $('name').value }, 2).then(function (r) {
+      $('start').disabled = false;
+      if (r.ok && r.guestId) { state = { guestId: r.guestId, name: r.name, votes: {}, i: 0 }; save(); vote(); return; }
+      if (r.reason === 'join_closed') return message(t.joinClosed);
+      if (r.reason === 'full') return message(t.full);
+      if (r.reason === 'not_found') return message(t.gone);
+      if (r.reason === 'closed') return start();
+      message(t.error);
+    });
+  };
+  $('name').onkeydown = function (e) { if (e.key === 'Enter') $('start').onclick(); };
+
+  function resume() { if (state.i >= cards.length) waitResult(); else vote(); }
+
+  // ---- Votar ----
+  var busy = false;
+  function vote() {
+    show('vVote');
+    var c = cards[state.i];
+    if (!c) { waitResult(); return; }
+    $('count').textContent = fmt(t.progress, state.i + 1, cards.length);
+    $('fill').style.width = Math.round(state.i / cards.length * 100) + '%';
+    $('back').style.visibility = state.i > 0 ? 'visible' : 'hidden';
+    var p = $('poster'); p.style.visibility = c.poster ? 'visible' : 'hidden'; p.onerror = function () { p.style.visibility = 'hidden'; };
+    if (c.poster) p.src = c.poster; else p.removeAttribute('src');
+    $('kind').textContent = (c.type === 'tv' ? t.series : t.movie) + (c.year ? ' · ' + c.year : '');
+    $('cname').textContent = c.title; $('over').textContent = c.overview || '';
+    var el = $('card'); el.style.transition = 'none'; el.style.transform = ''; el.style.opacity = '1'; $('stY').style.opacity = 0; $('stN').style.opacity = 0;
+    busy = false;
+  }
+  function answer(value) {
+    if (busy) return; busy = true;
+    var index = state.i, last = index === cards.length - 1;
+    state.votes[index] = value; state.i = index + 1; save();
+    var one = {}; one[index] = value;
+    sendVotes(last ? state.votes : one, last);
+    var el = $('card');
+    el.style.transition = 'transform .18s, opacity .18s';
+    el.style.transform = value === 'yes' ? 'translateX(60%) rotate(8deg)' : value === 'no' ? 'translateX(-60%) rotate(-8deg)' : 'translateY(-30px)';
+    el.style.opacity = '0';
+    setTimeout(function () { if (last) waitResult(); else vote(); }, 170);
+  }
+  function sendVotes(votes, done) {
+    post({ op: 'vote', room: room, guestId: state.guestId, votes: votes, done: done }, 4).then(function (r) {
+      if (r.http === 404) message(t.gone);
+    });
+  }
+  $('vYes').onclick = function () { answer('yes'); };
+  $('vMeh').onclick = function () { answer('meh'); };
+  $('vNo').onclick = function () { answer('no'); };
+  $('back').onclick = function () { if (state.i > 0 && !busy) { state.i--; save(); vote(); } };
+
+  // Deslizar: derecha = si, izquierda = no (los botones siempre estan)
+  (function () {
+    var el = $('card'), x0 = null, y0 = 0, dx = 0;
+    el.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; dx = 0; el.style.transition = 'none'; });
+    el.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(e.clientY - y0) > Math.abs(dx) * 1.5) return;
+      el.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 25 + 'deg)';
+      $('stY').style.opacity = Math.max(0, Math.min(1, dx / 90)); $('stN').style.opacity = Math.max(0, Math.min(1, -dx / 90));
+    });
+    function end() {
+      if (x0 === null) return; x0 = null;
+      if (dx > 90) answer('yes'); else if (dx < -90) answer('no');
+      else { el.style.transition = 'transform .18s'; el.style.transform = ''; $('stY').style.opacity = 0; $('stN').style.opacity = 0; }
+    }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  })();
+
+  // ---- Esperar y ver el resultado (consulta lenta: solo tras terminar de votar) ----
+  var waiting = false;
+  function waitResult() {
+    show('vDone');
+    if (waiting) return; waiting = true;
+    (function tick() {
+      post({ op: 'peek', room: room }, 1).then(function (r) {
+        if (r.http === 404) { waiting = false; return message(t.gone); }
+        if (r.ok && r.status === 'done') {
+          finished(r);
+          if (r.chosen || (r.result && r.result.winner)) { waiting = false; return; }
+        }
+        setTimeout(tick, 8000 + Math.random() * 3000);
+      });
+    })();
+  }
+  function cardById(id) { for (var i = 0; i < cards.length; i++) if (cards[i].id === id) return cards[i]; return null; }
+  function tile(c) {
+    var d = document.createElement('div');
+    var img = document.createElement('img'); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onerror = function () { img.style.visibility = 'hidden'; };
+    if (c.poster) img.src = c.poster;
+    var n = document.createElement('div'); n.textContent = c.title;
+    d.appendChild(img); d.appendChild(n); return d;
+  }
+  function finished(r) {
+    cards = r.cards && r.cards.length ? r.cards : cards;
+    show('vResult');
+    var res = r.result || {};
+    var winnerId = r.chosen || res.winner || null;
+    var w = $('winner'), tied = $('tied');
+    w.textContent = ''; $('tieList').textContent = '';
+    if (winnerId && cardById(winnerId)) {
+      var c = cardById(winnerId);
+      w.hidden = false; tied.hidden = true;
+      var d = tile(c); d.style.width = '100%'; w.appendChild(d.firstChild);
+      var n = document.createElement('h2'); n.textContent = c.title + (c.year ? ' (' + c.year + ')' : ''); n.style.marginTop = '10px'; w.appendChild(n);
+    } else {
+      w.hidden = true; tied.hidden = false;
+      (res.tied || []).forEach(function (id) { var c = cardById(id); if (c) $('tieList').appendChild(tile(c)); });
+    }
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
