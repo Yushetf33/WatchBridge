@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WatchBridge</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/logo-180.png">
+<style>
+  :root { --bg:#0B0D12; --fg:#F2F4F8; --muted:#A9B0C0; --accent:#FFD84D; --panel:#161A24; --btn:#2A3042; --yes:#2FBF71; --no:#E5484D; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom)); }
+  main { max-width: 480px; margin: 0 auto; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 4px 0 6px; }
+  h2 { font-size: 18px; margin: 22px 0 10px; }
+  p { line-height: 1.45; }
+  .muted { color: var(--muted); margin: 0 0 14px; }
+  .note { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 18px 0 0; }
+  .note a { color: var(--muted); }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  input { width: 100%; font: inherit; font-size: 18px; color: var(--fg); background: var(--panel); border: 2px solid var(--btn); border-radius: 12px; padding: 14px; }
+  input:focus { outline: none; border-color: var(--accent); }
+  #code { text-transform: uppercase; letter-spacing: 4px; text-align: center; }
+  button, .btn { appearance: none; border: 0; border-radius: 14px; min-height: 56px; padding: 14px 18px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; color: var(--fg); background: var(--btn); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .primary { background: var(--accent); color: #16120A; width: 100%; margin-top: 16px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .match { background: var(--panel); border-radius: 18px; padding: 16px; margin-top: 14px; }
+  .team { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; }
+  .team .name { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+  .stepper { display: grid; grid-template-columns: 56px 48px 56px; align-items: center; text-align: center; }
+  .stepper button { min-height: 56px; padding: 0; font-size: 26px; }
+  .stepper output { font-size: 30px; font-weight: 800; }
+  .score { font-size: 46px; font-weight: 800; text-align: center; margin: 6px 0 0; }
+  .score small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 11px 6px; border-bottom: 1px solid #262C3D; vertical-align: middle; }
+  td.pred { text-align: center; white-space: nowrap; color: var(--muted); }
+  td.pts { text-align: right; font-weight: 800; font-size: 19px; white-space: nowrap; }
+  tr.you td { background: #1D2231; }
+  tr.win td.pts { color: var(--accent); }
+  .ok { color: var(--yes); font-weight: 700; margin: 10px 0 0; text-align: center; }
+  .err { color: var(--no); margin: 12px 0 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="codeView" hidden>
+    <h1 data-t="codeTitle"></h1>
+    <p class="muted" data-t="codeLead"></p>
+    <form id="codeForm">
+      <input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="primary" type="submit" data-t="go"></button>
+    </form>
+  </section>
+
+  <section id="goneView" hidden><h1 data-t="gone"></h1></section>
+
+  <section id="poolView" hidden>
+    <p class="muted" id="comp"></p>
+    <h1 id="title"></h1>
+    <p class="muted" id="when"></p>
+    <div class="score" id="score" hidden></div>
+
+    <form id="joinForm" hidden>
+      <label for="name" data-t="nameLabel"></label>
+      <input id="name" maxlength="24" autocomplete="nickname">
+      <button class="primary" type="submit" data-t="join"></button>
+    </form>
+
+    <div id="predictBox" hidden>
+      <div class="match" id="steppers"></div>
+      <button class="primary" id="save" type="button" data-t="save"></button>
+      <p class="ok" id="saved" hidden data-t="saved"></p>
+    </div>
+
+    <h2 id="tableTitle"></h2>
+    <table><tbody id="rows"></tbody></table>
+    <p class="note" data-t="rules"></p>
+    <p class="note"><span data-t="privacy"></span> <a href="/privacy.html" data-t="policy"></a></p>
+  </section>
+
+  <p class="err" id="error" hidden></p>
+</main>
+
+<script>
+(function () {
+  var DICT = {
+    en: {
+      codeTitle: 'Join a prediction pool', codeLead: 'Type the code shown on the TV.', go: 'Continue',
+      gone: 'This pool no longer exists.', nameLabel: 'Your nickname', join: 'Join the pool',
+      save: 'Save my prediction', saved: 'Saved. You can change it until kick-off.',
+      closes: 'Predictions close at kick-off: {0}', live: 'In play', final: 'Full time', locked: 'Predictions closed',
+      voided: 'The host has cancelled this pool.', suspended: 'Match postponed or suspended: the host decides.',
+      players: 'Who is in', standings: 'Standings', ifEnds: 'If it ends like this', result: 'Final standings', predicted: 'predicted',
+      pending: 'not yet', you: 'you', winner: 'Winner: {0}', noWinner: 'Nobody scored this time.',
+      rules: 'Exact score 5 points. Right winner or draw 3, plus 1 for each team’s goals you get. Extra time counts, penalties do not. No money and no prizes.',
+      privacy: 'No account or email. Your nickname and prediction are deleted 7 days after the match.', policy: 'Privacy policy',
+      badCode: 'That code does not look right.', closed: 'Too late: the match has started.', full: 'This pool is full.',
+      offline: 'No connection. Retrying…', error: 'Something went wrong. Try again.', minus: 'One goal less for {0}', plus: 'One goal more for {0}'
+    },
+    es: {
+      codeTitle: 'Entrar en una porra', codeLead: 'Escribe el código que sale en la tele.', go: 'Continuar',
+      gone: 'Esta porra ya no existe.', nameLabel: 'Tu apodo', join: 'Entrar en la porra',
+      save: 'Guardar pronóstico', saved: 'Guardado. Puedes cambiarlo hasta el pitido inicial.',
+      closes: 'Los pronósticos se cierran al empezar: {0}', live: 'En juego', final: 'Final', locked: 'Pronósticos cerrados',
+      voided: 'El anfitrión ha anulado esta porra.', suspended: 'Partido aplazado o suspendido: decide el anfitrión.',
+      players: 'Quién está', standings: 'Clasificación', ifEnds: 'Si acaba así', result: 'Clasificación final', predicted: 'ya ha pronosticado',
+      pending: 'falta', you: 'tú', winner: 'Gana: {0}', noWinner: 'Esta vez no ha puntuado nadie.',
+      rules: 'Resultado exacto, 5 puntos. Acertar ganador o empate, 3, más 1 por los goles de cada equipo que aciertes. La prórroga cuenta, los penaltis no. Sin dinero ni premios.',
+      privacy: 'Sin cuenta ni correo. Tu apodo y tu pronóstico se borran 7 días después del partido.', policy: 'Política de privacidad',
+      badCode: 'Ese código no parece correcto.', closed: 'Ya es tarde: el partido ha empezado.', full: 'Esta porra está llena.',
+      offline: 'Sin conexión. Reintentando…', error: 'Algo ha fallado. Prueba otra vez.', minus: 'Un gol menos para {0}', plus: 'Un gol más para {0}'
+    }
+  };
+  var API = window.WB_API || 'https://tvbridge-backend.vercel.app/api/porra';
+  var lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en';
+  var T = DICT[lang];
+  var $ = function (id) { return document.getElementById(id); };
+  var porra = null, me = null, state = null, ver = null, timer = null, goals = [0, 0], dirty = false, closed = false;
+
+  document.documentElement.lang = lang;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = T[el.getAttribute('data-t')]; });
+
+  function fill(text, value) { return text.replace('{0}', value); }
+  function show(id) { ['codeView', 'goneView', 'poolView'].forEach(function (v) { $(v).hidden = v !== id; }); }
+  function error(key) { $('error').hidden = !key; $('error').textContent = key ? T[key] : ''; }
+
+  function api(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { j.httpStatus = r.status; return j; }); });
+  }
+
+  function storageKey() { return 'wbporra_' + porra; }
+  function loadMe() { try { return JSON.parse(localStorage.getItem(storageKey())); } catch (e) { return null; } }
+  function saveMe() { try { localStorage.setItem(storageKey(), JSON.stringify(me)); } catch (e) {} }
+
+  function refresh() {
+    clearTimeout(timer);
+    var body = { op: 'peek', porra: porra, since: ver };
+    if (me) { body.pid = me.pid; body.ptoken = me.ptoken; }
+    return api(body).then(function (r) {
+      if (r.httpStatus === 404) { closed = true; show('goneView'); return; }
+      if (!r.ok) { error('error'); return; }
+      error(null);
+      if (r.changed) { ver = r.ver; state = r; render(); }
+    }).catch(function () { error('offline'); }).then(schedule);
+  }
+
+  // Cada 10 s mientras esta abierta o en juego; acabada, ya no cambia. Con la pagina oculta no se pregunta.
+  function schedule() {
+    clearTimeout(timer);
+    if (closed || document.hidden || (state && (state.status === 'final' || state.status === 'void'))) return;
+    timer = setTimeout(refresh, 10000);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && porra) refresh(); });
+
+  function render() {
+    show('poolView');
+    var s = state, open = s.status === 'open';
+    $('comp').textContent = [s.comp, s.hostName].filter(Boolean).join(' · ');
+    $('title').textContent = s.title || (s.home + ' – ' + s.away);
+    var date = new Date(s.kickoff).toLocaleString(lang, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    $('when').textContent = s.status === 'void' ? T.voided : s.suspended ? T.suspended : open ? fill(T.closes, date) : s.status === 'final' ? T.final : s.score ? T.live : T.locked;
+    $('score').hidden = !s.score;
+    if (s.score) {
+      $('score').textContent = s.score.h + ' – ' + s.score.a;
+      var small = document.createElement('small');
+      small.textContent = s.home + ' – ' + s.away + (s.clock ? ' · ' + s.clock : '');
+      $('score').appendChild(small);
+    }
+    var joined = !!(me && s.joined);
+    $('joinForm').hidden = !(open && !joined);
+    $('predictBox').hidden = !(open && joined);
+    if (open && joined) {
+      var mine = s.players.filter(function (p) { return p.you; })[0];
+      if (mine && mine.pred && !dirty) goals = [mine.pred.h, mine.pred.a];
+      drawSteppers();
+      $('saved').hidden = !(mine && mine.pred && !dirty);
+    }
+    var winners = s.players.filter(function (p) { return p.winner; }).map(function (p) { return p.name; });
+    $('tableTitle').textContent = open ? T.players : s.status === 'final' ? (winners.length ? fill(T.winner, winners.join(', ')) : T.noWinner) : s.score ? T.ifEnds : T.standings;
+    var rows = $('rows');
+    rows.textContent = '';
+    s.players.forEach(function (p) {
+      var tr = document.createElement('tr');
+      if (p.you) tr.className = 'you';
+      if (p.winner) tr.className += ' win';
+      var cells = [
+        [p.name + (p.you ? ' (' + T.you + ')' : ''), ''],
+        [p.pred ? p.pred.h + '–' + p.pred.a : open ? (p.predicted ? T.predicted : T.pending) : '—', 'pred'],
+        [p.points == null ? '' : String(p.points), 'pts']
+      ];
+      cells.forEach(function (c) { var td = document.createElement('td'); td.textContent = c[0]; td.className = c[1]; tr.appendChild(td); });
+      rows.appendChild(tr);
+    });
+  }
+
+  function drawSteppers() {
+    var box = $('steppers');
+    box.textContent = '';
+    [state.home, state.away].forEach(function (team, i) {
+      var row = document.createElement('div'); row.className = 'team';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = team;
+      var stepper = document.createElement('span'); stepper.className = 'stepper';
+      function button(sign, step, label) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = sign; b.setAttribute('aria-label', fill(label, team));
+        b.onclick = function () { goals[i] = Math.max(0, Math.min(20, goals[i] + step)); dirty = true; drawSteppers(); $('saved').hidden = true; };
+        return b;
+      }
+      var out = document.createElement('output'); out.textContent = goals[i];
+      stepper.appendChild(button('−', -1, T.minus)); stepper.appendChild(out); stepper.appendChild(button('+', 1, T.plus));
+      row.appendChild(name); row.appendChild(stepper); box.appendChild(row);
+    });
+  }
+
+  $('joinForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = e.target.querySelector('button');
+    button.disabled = true;
+    api({ op: 'join', porra: porra, name: $('name').value }).then(function (r) {
+      if (!r.ok) { error(r.reason === 'full' ? 'full' : r.reason === 'closed' ? 'closed' : 'error'); return; }
+      me = { pid: r.pid, ptoken: r.ptoken };
+      saveMe();
+      ver = null;
+      return refresh();
+    }).catch(function () { error('offline'); }).then(function () { button.disabled = false; });
+  });
+
+  $('save').addEventListener('click', function () {
+    var button = this;
+    button.disabled = true;
+    api({ op: 'predict', porra: porra, pid: me.pid, ptoken: me.ptoken, h: goals[0], a: goals[1] }).then(function (r) {
+      if (!r.ok) { dirty = false; ver = null; return refresh().then(function () { error(r.reason === 'closed' ? 'closed' : 'error'); }); }
+      dirty = false;
+      ver = null;
+      return refresh();
+    }).catch(function () { error('offline'); }).then(function () { button.disabled = false; });
+  });
+
+  $('codeForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    api({ op: 'resolve', code: $('code').value }).then(function (r) {
+      if (!r.ok) { error(r.reason === 'bad_code' ? 'badCode' : r.reason === 'not_found' ? 'gone' : 'error'); return; }
+      error(null);
+      location.hash = r.porra;
+    }).catch(function () { error('offline'); });
+  });
+
+  function start() {
+    clearTimeout(timer);
+    var token = (location.hash || '').replace(/^#/, '');
+    porra = /^[A-Za-z0-9_-]{32}$/.test(token) ? token : null;
+    ver = null; state = null; dirty = false; closed = false; goals = [0, 0];
+    if (!porra) { show('codeView'); return; }
+    me = loadMe();
+    refresh();
+  }
+  window.addEventListener('hashchange', start);
+  start();
+})();
+</script>
+</body>
+</html>
