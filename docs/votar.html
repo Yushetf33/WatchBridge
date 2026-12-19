@@ -210,7 +210,7 @@
     $('start').disabled = true;
     post({ op: 'join', room: room, name: $('name').value }, 2).then(function (r) {
       $('start').disabled = false;
-      if (r.ok && r.guestId) { state = { guestId: r.guestId, name: r.name, votes: {}, i: 0 }; save(); vote(); return; }
+      if (r.ok && r.guestId) { state = { guestId: r.guestId, gtoken: r.gtoken, name: r.name, votes: {}, i: 0 }; save(); vote(); return; }
       if (r.reason === 'join_closed') return message(t.joinClosed);
       if (r.reason === 'full') return message(t.full);
       if (r.reason === 'not_found') return message(t.gone);
@@ -256,7 +256,7 @@
     setTimeout(function () { if (last) waitResult(); else vote(); }, 170);
   }
   function sendVotes(votes, done) {
-    post({ op: 'vote', room: room, guestId: state.guestId, votes: votes, done: done }, 4).then(function (r) {
+    post({ op: 'vote', room: room, guestId: state.guestId, gtoken: state.gtoken, votes: votes, done: done }, 4).then(function (r) {
       if (r.http === 404) message(t.gone);
     });
   }
