@@ -22,7 +22,8 @@
 <meta name="twitter:description" content="Películas y series desde tus fuentes, tu IPTV como guía de tele y las recomendaciones de Google TV abiertas donde eliges. 2 días gratis, 4,99 €.">
 <meta name="twitter:image" content="https://watchbridge.app/og-es.jpg">
 <meta name="twitter:image:alt" content="WatchBridge — Pulsa reproducir, en tu idioma. Pantalla de inicio de WatchBridge TV con una película destacada y las novedades">
-<link rel="preload" as="image" href="/shot-tv-home-es.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="/shot-story-home-es-800.webp" media="(max-width: 720px)" fetchpriority="high">
+<link rel="preload" as="image" href="/shot-story-home-es.webp" media="(min-width: 721px)" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -181,7 +182,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=9">
-<style>.hero .honest { margin: -18px 0 26px; font-size: 14.5px; color: var(--muted); max-width: 34em; }
+<style>
   .band-media.shots { display: grid; gap: 14px; }
   .path .h3 + p { color: var(--muted); margin-bottom: 16px; }
   .pool-rules { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 9%; border: 1px solid var(--line); background: #0B0D12; }
@@ -190,6 +191,62 @@
   .pool-rules b { color: #F5B544; white-space: nowrap; }
   .phone-shots + .two { margin-top: 40px; gap: 24px; }
   #mobile .lede { max-width: 40em; }</style>
+<style>
+  /* Portada animada. Sin JavaScript o con movimiento reducido: texto y captura en orden normal. */
+  .story { padding: 40px 0 24px; }
+  .story-grid { display: flex; flex-direction: column; max-width: 940px; }
+  .story .st-text { margin: 40px 0 16px; }
+  .story .st-text.first { margin-top: 0; }
+  .story .st-text .h1 { font-size: clamp(2rem, 4.2vw, 3.6rem); margin-bottom: 18px; }
+  .story .st-text .lede { max-width: 30em; }
+  .story .st-shot { margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #0B0D12; border: 6px solid #07070A; border-radius: 14px; box-shadow: 0 0 0 1px #3A352A, 0 30px 70px rgba(0,0,0,.55); }
+  .story .st-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .story .st-cta { margin-bottom: 26px; }
+  .story .st-cta .hero-actions { margin-bottom: 14px; }
+  .story .st-cta .honest { font-size: 14px; color: var(--muted); max-width: 34em; margin: 0 0 8px; }
+  .story .st-cta .facts { margin: 0; }
+  .story .facts span { width: auto; padding-right: 14px; margin-right: 14px; border-right: 1px solid var(--line2); }
+  .story .facts span:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .story .st-more { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; font-size: 13px; }
+  .story .st-more a { color: var(--muted); }
+  .story .st-bars, .story .st-skip { display: none; }
+
+  /* Con animacion: la seccion es larga y el escenario se queda pegado bajo la cabecera. */
+  .anim .story { height: 620vh; padding: 0; }
+  .anim .story-stage { position: sticky; top: var(--hdr, 65px); height: calc(100vh - var(--hdr, 65px)); height: calc(100svh - var(--hdr, 65px)); display: flex; align-items: center; overflow: hidden; }
+  .anim .story-grid { display: grid; width: 100%; max-width: none; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "kick tv" "text tv" "bars tv" "cta tv"; column-gap: 56px; align-content: center; }
+  .anim .story .kicker { grid-area: kick; }
+  .anim .story .st-text { grid-area: text; margin: 0; align-self: center; opacity: 0; will-change: opacity, transform; }
+  .anim .story .st-text.first { opacity: 1; }
+  .anim .story .st-shot { grid-area: tv; align-self: center; width: 100%; opacity: 0; will-change: opacity; }
+  .anim .story .st-shot.first { opacity: 1; }
+  .anim .story .st-shot img { transform: scale(1.02); will-change: transform; }
+  .anim .story .st-bars { grid-area: bars; display: flex; gap: 6px; margin: 22px 0 24px; max-width: 320px; }
+  .anim .story .st-bars i { flex: 1; height: 3px; background: #3A352A; border-radius: 2px; overflow: hidden; }
+  .anim .story .st-bars b { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .anim .story .st-cta { grid-area: cta; margin: 0; }
+  .anim .story .st-skip { display: inline; }
+
+  @media (max-width: 960px) {
+    .story { padding-top: 24px; }
+    .anim .story { padding: 0; }
+    .anim .story-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "kick" "text" "tv" "bars" "cta"; }
+    .anim .story .kicker { margin-bottom: 10px; }
+    .anim .story .st-text { align-self: end; margin-bottom: 16px; }
+    .anim .story .st-text .h1 { font-size: clamp(1.6rem, 7vw, 2.6rem); margin-bottom: 8px; }
+    .anim .story .st-text .lede { font-size: 15.5px; line-height: 1.45; margin: 0; }
+    .anim .story .st-bars { margin: 14px 0; max-width: none; }
+    .anim .story .st-cta .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .anim .story .st-cta .btn { padding: 11px 14px; font-size: 14px; }
+    .anim .story .st-cta .honest { font-size: 12.5px; line-height: 1.4; margin: 0 0 8px; padding-right: 58px; }
+    .anim .story .st-cta .facts { font-size: 12.5px; }
+    .anim .story .st-more { margin-top: 8px; font-size: 12.5px; }
+  }
+  /* Pantallas bajas: se quita lo secundario para que nada quede cortado. */
+  @media (max-width: 960px) and (max-height: 720px) { .anim .story .st-more, .anim .story .st-cta .facts { display: none; } }
+  @media (max-width: 960px) and (max-height: 620px) { .anim .story .st-cta .honest, .anim .story .kicker { display: none; } }
+</style>
+<script>if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('anim');</script>
 <!--WBH-CSS--><style>
   html { scroll-padding-top: 84px; }
   .wbh { position: sticky; top: 0; z-index: 100; background: #14120D; border-bottom: 1px solid #2E2A20; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
@@ -246,30 +303,36 @@
 </header>
 <!--/WBH-->
 <main>
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
+<section class="story" id="top" aria-label="WatchBridge TV">
+  <div class="story-stage">
+    <div class="wrap story-grid">
       <p class="kicker">Google TV · Android TV · Fire TV</p>
-      <h1 class="h1">Pulsa reproducir. La fuente buena, en <mark class="sub">tu idioma</mark>.</h1>
-      <p class="lede">Películas y series desde tus fuentes, tu lista IPTV como guía de tele y las recomendaciones de Google TV abiertas donde tú eliges. En TV y en el móvil, con la misma cuenta.</p>
-      <p class="honest">Traes tus fuentes y tus listas: WatchBridge no incluye películas, series ni canales.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dhome-hero" target="_blank" rel="noopener">Probar gratis en Google Play</a>
-        <a class="btn" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">APK para Fire TV</a>
-        <a class="arrow-link" href="#paths">Ver cómo funciona</a>
+      <div class="st-text first"><h1 class="h1">Qué ver hoy, nada más encender</h1><p class="lede">Recomendaciones, tu lista y lo que estabas viendo, sin saltar de app en app.</p></div>
+      <div class="st-cta">
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dhome-story" target="_blank" rel="noopener">Probar gratis en Google Play</a>
+          <a class="btn" href="https://github.com/Yushetf33/WatchBridge/releases/latest/download/app-release.apk" rel="noopener">APK para Fire TV</a>
+        </div>
+        <p class="honest">Traes tus fuentes y tus listas: WatchBridge no incluye películas, series ni canales.</p>
+        <p class="facts"><span>2 días gratis</span><span>Un solo pago</span><span>Hasta 5 TV + 3 móviles</span></p>
+        <p class="st-more"><a class="st-skip" href="#paths">Saltar la presentación ↓</a><a href="https://www.youtube.com/watch?v=S-EAz-bZhwE" target="_blank" rel="noopener">Ver el tour completo (13 min)</a></p>
       </div>
-      <p class="facts">
-        <span>2 días gratis</span>
-        <span>Un solo pago</span>
-        <span>Hasta 5 TV + 3 móviles</span>
-      </p>
+      <figure class="st-shot first"><picture><source media="(max-width: 720px)" srcset="/shot-story-home-es-800.webp"><img src="/shot-story-home-es.webp" data-es-src="shot-story-home-es.webp" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="Pantalla de inicio de WatchBridge TV con una película destacada y filas de novedades"></picture></figure>
+      <div class="st-text"><h2 class="h1">Se abre aquí</h2><p class="lede">Pulsa una película en tu inicio y WatchBridge te enseña la ficha completa, lista para reproducir.</p></div>
+      <figure class="st-shot"><picture><source media="(max-width: 720px)" srcset="/shot-story-title-es-800.webp"><img src="/shot-story-title-es.webp" data-es-src="shot-story-title-es.webp" width="1280" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Ficha de una película en WatchBridge TV con el botón Reproducir y películas similares"></picture></figure>
+      <div class="st-text"><h2 class="h1">En tu idioma</h2><p class="lede">Audio y subtítulos como tú los quieres. Si un enlace falla, prueba el siguiente sin perder el punto.</p></div>
+      <figure class="st-shot"><picture><source media="(max-width: 720px)" srcset="/shot-story-player-es-800.webp"><img src="/shot-story-player-es.webp" data-es-src="shot-story-player-es.webp" width="1280" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Reproductor de WatchBridge TV con los botones de audio, subtítulos y cambiar fuente"></picture></figure>
+      <div class="st-text"><h2 class="h1">Tu lista, como una guía de tele</h2><p class="lede">Ahora, a continuación, favoritos y deporte. ¿Un canal sin guía? Se la asignas a mano.</p></div>
+      <figure class="st-shot"><picture><source media="(max-width: 720px)" srcset="/shot-story-guide-es-800.webp"><img src="/shot-story-guide-es.webp" data-es-src="shot-story-guide-es.webp" width="1280" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Guía de TV de WatchBridge con los canales y su programación en una línea de tiempo"></picture></figure>
+      <div class="st-text"><h2 class="h1">Hasta cuatro canales a la vez</h2><p class="lede">Para cuando hay más de un partido y no quieres perderte ninguno.</p></div>
+      <figure class="st-shot"><picture><source media="(max-width: 720px)" srcset="/shot-story-multiview-es-800.webp"><img src="/shot-story-multiview-es.webp" data-es-src="shot-story-multiview-es.webp" width="1280" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="Cuatro canales a la vez en pantalla"></picture></figure>
+      <div class="st-text"><h2 class="h1">¿Qué vemos hoy?</h2><p class="lede">Cada uno vota desde su móvil, también iPhone, y la tele muestra la ganadora.</p></div>
+      <figure class="st-shot"><picture><source media="(max-width: 720px)" srcset="/shot-story-room-es-800.webp"><img src="/shot-story-room-es.webp" data-es-src="shot-story-room-es.webp" width="1280" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="La película ganadora de una sala de votación en la tele"></picture></figure>
+      <div class="st-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
     </div>
-    <figure class="fig hero-video">
-      <img src="/shot-tv-home-es.jpg" data-es-src="shot-tv-home-es.jpg" width="1600" height="900" fetchpriority="high" alt="Pantalla de inicio de WatchBridge TV en una Google TV: una película destacada y filas de novedades">
-      <figcaption><a href="https://www.youtube.com/watch?v=S-EAz-bZhwE" target="_blank" rel="noopener">Ver el tour completo (13 min)</a></figcaption>
-    </figure>
   </div>
 </section>
+<script src="/story.js?v=1"></script>
 
 <div class="proof-line">
   <div class="wrap">

@@ -21,9 +21,10 @@ function tvrbApplyI18n(es) {
     if (poster) v.setAttribute("poster", poster);
     if (source && src) { source.setAttribute("src", src); v.load(); }
   });
+  document.querySelectorAll("source[data-es-srcset]").forEach(function (el) { el.setAttribute("srcset", el.getAttribute("data-es-srcset")); });
   document.querySelectorAll("img[data-es-src]").forEach(function (i) { i.setAttribute("src", i.getAttribute("data-es-src")); });
   var pre = document.querySelector('link[rel="preload"][as="image"]');
-  if (pre && pre.getAttribute("data-es-href")) pre.setAttribute("href", pre.getAttribute("data-es-href"));
+  document.querySelectorAll('link[rel="preload"][data-es-href]').forEach(function (l) { l.setAttribute("href", l.getAttribute("data-es-href")); });
   var hero = document.querySelector(".hero-video video");
   if (pre && hero && hero.getAttribute("poster")) pre.setAttribute("href", hero.getAttribute("poster"));
 }
