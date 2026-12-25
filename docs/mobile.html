@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WatchBridge Mobile for Android — IPTV, Send to TV and visits</title>
-<meta name="description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
+<title>WatchBridge Mobile for Android — player, IPTV and send to TV</title>
+<meta name="description" content="WatchBridge Mobile: your own sources and IPTV list with TV guide, sports, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
 <link rel="canonical" href="https://watchbridge.app/mobile.html">
 <link rel="alternate" hreflang="en" href="https://watchbridge.app/mobile.html">
 <link rel="alternate" hreflang="es" href="https://watchbridge.app/es/mobile.html">
@@ -12,18 +12,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://watchbridge.app/mobile.html">
 <meta property="og:site_name" content="WatchBridge">
-<meta property="og:title" content="WatchBridge Mobile for Android — IPTV, Send to TV and visits">
-<meta property="og:description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
-<meta property="og:image" content="https://watchbridge.app/og-image.jpg">
+<meta property="og:title" content="WatchBridge Mobile for Android — player, IPTV and send to TV">
+<meta property="og:description" content="WatchBridge Mobile: your own sources and IPTV list with TV guide, sports, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
+<meta property="og:image" content="https://watchbridge.app/og-mobile.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="WatchBridge Mobile on an Android phone and a tablet: channel list, TV guide and multiview">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WatchBridge Mobile on Android: a film page, the channel list and sports events">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WatchBridge Mobile for Android — IPTV, Send to TV and visits">
-<meta name="twitter:description" content="WatchBridge Mobile: your M3U or Xtream list with TV guide, live sports scores, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
-<meta name="twitter:image" content="https://watchbridge.app/og-image.jpg">
-<meta name="twitter:image:alt" content="WatchBridge Mobile on an Android phone and a tablet: channel list, TV guide and multiview">
+<meta name="twitter:title" content="WatchBridge Mobile for Android — player, IPTV and send to TV">
+<meta name="twitter:description" content="WatchBridge Mobile: your own sources and IPTV list with TV guide, sports, multiview and send-to-TV on Android. Google Play or APK, 2-day free trial.">
+<meta name="twitter:image" content="https://watchbridge.app/og-mobile.jpg">
+<meta name="twitter:image:alt" content="WatchBridge Mobile on Android: a film page, the channel list and sports events">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -41,8 +41,8 @@
     "https://www.youtube.com/@WatchBridgeTv",
     "https://github.com/Yushetf33/WatchBridge-Mobile"
   ],
-  "image": "https://watchbridge.app/og-image.jpg",
-  "description": "IPTV player and companion app for Android phones and tablets: your own M3U or Xtream list with a TV guide, live sports scores, multiview, favorites, and send-to-TV or record-on-TV with WatchBridge TV.",
+  "image": "https://watchbridge.app/og-mobile.jpg",
+  "description": "Player, IPTV and companion app for Android phones and tablets: films and series from your own sources, your M3U or Xtream list with a TV guide, live sports scores, multiview, favorites, and send-to-TV or record-on-TV with WatchBridge TV.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android 7.0 and later",
   "offers": {
@@ -92,7 +92,7 @@
       "name": "Do I need WatchBridge TV to use it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, it works on its own. If you also use WatchBridge TV with the same email, you can send a movie, a series or a live channel from the phone to the TV, and ask the TV to record a channel."
+        "text": "No, it works on its own, with its own player, your IPTV list, sports and Multiview. If you also use WatchBridge TV with the same email, you can send a movie, a series or a live channel to the TV, ask it to record and visit a friend’s TV."
       }
     },
     {
@@ -145,6 +145,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=9">
+<style>.hero-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 560px; width: 100%; margin: 0 auto; }
+  .hero-pair .fig img { aspect-ratio: auto; border-radius: 18px; }
+  .phone-shots + .two { margin-top: 40px; gap: 24px; }</style>
 </head>
 <body>
 <!--WBH-->
@@ -170,8 +173,8 @@
   <div class="wrap hero-grid">
     <div>
       <p class="kicker" data-i18n="eyebrow">Android phone &amp; tablet</p>
-      <h1 class="h1" data-i18n="h1">WatchBridge Mobile for Android: your IPTV and your TV in your pocket</h1>
-      <p class="lede" data-i18n="lede1">A player for <strong>your own M3U or Xtream list</strong> on Android phones and tablets: a scrollable TV guide, sports events with live scores, up to three channels at once and a button to send what you are watching to your TV. Same account as WatchBridge TV.</p>
+      <h1 class="h1" data-i18n="h1">WatchBridge Mobile: the whole app, not just a remote</h1>
+      <p class="lede" data-i18n="lede1">A player for films and series from <strong>your own sources</strong> and for <strong>your M3U or Xtream list</strong>, with a TV guide, sports events, Multiview and a button to send what you are looking at to your TV. Same account as WatchBridge TV.</p>
       <p class="note" data-i18n="ios">WatchBridge Mobile is for Android. There is no iPhone app yet, but with an iPhone you can vote in “What shall we watch?” rooms from the browser.</p>
       <p class="muted" style="margin: -10px 0 30px;" data-i18n="lede2">2-day free trial, no card. Then €4.99 once, for all your devices.</p>
       <div class="hero-actions">
@@ -180,7 +183,7 @@
       </div>
       <p class="note" data-i18n="ctaNote">Android 7.0 or newer · updates through Google Play</p>
     </div>
-    <figure class="fig hero-video"><video controls playsinline preload="none" poster="mobile-showcase-poster.jpg" data-es-src="/mobile-showcase-es.mp4" data-es-poster="/mobile-showcase-es-poster.jpg" aria-label="WatchBridge Mobile on a phone and a tablet: continue watching, TV guide, sports events, channel actions and multiview"><source src="mobile-showcase.mp4" type="video/mp4"></video></figure>
+    <div class="hero-pair"><figure class="fig"><img src="shot-m-title.jpg" data-es-src="shot-m-title-es.jpg" width="640" height="1138" alt="A film page in WatchBridge Mobile with the Watch and Send to TV buttons"></figure><figure class="fig"><img src="shot-m-guide.jpg" data-es-src="shot-m-guide-es.jpg" width="640" height="1138" alt="The WatchBridge Mobile channel list with the current programme and the With guide only filter"></figure></div>
   </div>
 </section>
 
@@ -206,8 +209,10 @@
       <div><h2 class="h2" data-i18n="fH2">Everything you use on the TV, one tap away</h2></div>
     </div>
     <dl class="spec">
+  <dt data-i18n="fplayer">Its own player</dt>
+  <dd data-i18n="fplayerb">Films and series from the sources you add: change source, audio or subtitles while watching, and keep watching in a floating window when you leave the app.</dd>
   <dt data-i18n="fguide">TV guide you can scroll</dt>
-  <dd data-i18n="fguideb">Channels on the left and programmes on a timeline, with what is on now and next. Search, groups, favorites and a "Continue watching" row with your last channels.</dd>
+  <dd data-i18n="fguideb">Channels on the left and programmes on a timeline, with what is on now and next. Search, groups, favorites and a “Continue watching” row with your last channels. Show only the channels with a guide, or assign one by hand.</dd>
   <dt data-i18n="fvoice">Voice and program search</dt>
   <dd data-i18n="fvoiceb">Tap the microphone and say a channel, a program, a match, a movie or a series. The channel search box also finds programs and matches airing in the next 12 hours, with an alert for the ones that haven't started.</dd>
   <dt data-i18n="ftonight">Best movies today</dt>
@@ -222,12 +227,18 @@
   <dd data-i18n="frecb">From the phone, ask your TV to record a channel for 30 minutes up to 3 hours. It saves on the TV and you watch it later.</dd>
   <dt data-i18n="flib">Your library and recommendations</dt>
   <dd data-i18n="flibb">Movies, series, My list and history in sync with your TVs, and a detail screen for every title. Choose which app opens it: Nuvio, Stremio, Plex, Jellyfin and more.</dd>
+  <dt data-i18n="fcopy">Copy settings</dt>
+  <dd data-i18n="fcopyb">Move your sources, IPTV lists and guides to or from a TV or another phone with a single-use code.</dd>
 </dl>
     <div class="phone-shots">
-      <figure class="fig"><img src="mshot-home.jpg" data-es-src="mshot-home-es.jpg" width="640" height="1428" alt="WatchBridge Mobile home with a Continue watching row and Recommended for you" loading="lazy"><figcaption data-i18n="mshot.home">Home: Continue watching and recommendations</figcaption></figure>
-      <figure class="fig"><img src="mshot-detail.jpg" data-es-src="mshot-detail-es.jpg" width="640" height="1428" alt="WatchBridge Mobile detail screen of a movie with the Watch button" loading="lazy"><figcaption data-i18n="mshot.detail">A detail screen for every title</figcaption></figure>
-      <figure class="fig"><img src="mshot-picker.jpg" data-es-src="mshot-picker-es.jpg" width="640" height="1428" alt="WatchBridge Mobile asking who is watching, with three profiles" loading="lazy"><figcaption data-i18n="mshot.picker">Who is watching? One profile per person</figcaption></figure>
-      <figure class="fig"><img src="mshot-profile.jpg" data-es-src="mshot-profile-es.jpg" width="640" height="1428" alt="WatchBridge Mobile Settings with the profile switcher open" loading="lazy"><figcaption data-i18n="mshot.profile">Switch, create or edit profiles in Settings</figcaption></figure>
+      <figure class="fig"><img src="shot-m-title.jpg" data-es-src="shot-m-title-es.jpg" width="640" height="1138" loading="lazy" alt="A film page in WatchBridge Mobile with the Watch and Send to TV buttons"><figcaption data-i18n="mshot.c1">Decide, then watch it here or send it to the TV</figcaption></figure>
+      <figure class="fig"><img src="shot-m-guide.jpg" data-es-src="shot-m-guide-es.jpg" width="640" height="1138" loading="lazy" alt="The WatchBridge Mobile channel list with the current programme and the With guide only filter"><figcaption data-i18n="mshot.c2">Your IPTV list with its guide</figcaption></figure>
+      <figure class="fig"><img src="shot-m-sport.jpg" data-es-src="shot-m-sport-es.jpg" width="640" height="1138" loading="lazy" alt="Sports events in WatchBridge Mobile with today’s matches"><figcaption data-i18n="mshot.c3">Today’s matches from your channels</figcaption></figure>
+      <figure class="fig"><img src="shot-m-home.jpg" data-es-src="shot-m-home-es.jpg" width="640" height="1138" loading="lazy" alt="WatchBridge Mobile home screen with a featured film and Continue watching"><figcaption data-i18n="mshot.c4">Continue watching and recommendations</figcaption></figure>
+    </div>
+    <div class="two">
+      <figure class="fig"><img src="shot-m-player.jpg" data-es-src="shot-m-player-es.jpg" width="1600" height="900" loading="lazy" alt="The WatchBridge Mobile player with sources, audio and subtitles"><figcaption data-i18n="mshot.c5">The player, with sources, audio and subtitles</figcaption></figure>
+      <figure class="fig"><img src="shot-m-multiview.jpg" data-es-src="shot-m-multiview-es.jpg" width="1600" height="900" loading="lazy" alt="Multiview on a phone with three channels"><figcaption data-i18n="mshot.c6">Multiview with up to three channels</figcaption></figure>
     </div>
   </div>
 </section>
@@ -238,7 +249,7 @@
       <p class="kicker"><span class="num">03</span><span data-i18n="hEyebrow">Together with WatchBridge TV</span></p>
       <div><h2 class="h2" data-i18n="hH2">One account, every screen</h2><p class="lede" data-i18n="hP">Use the same email on the phone and on the TV: the trial and the payment cover both. Your watch history and My list are shared (with up to four profiles, so each person at home keeps their own), and from the phone you can send content to the TV or ask it to record.</p></div>
     </div>
-    <p style="margin-top: 22px; color: var(--muted); max-width: 46em;" data-i18n="mob.visit"><strong>Your visit key:</strong> scan the QR on a friend’s TV and use your sources, IPTV and profiles there for 1 to 24 hours (their TV needs 1.8.65 or later). You can vote in “What shall we watch?” rooms too. <a href="guides/use-your-watchbridge-on-a-friends-tv.html">How a visit works</a>.</p>
+    <p style="margin-top: 22px; color: var(--muted); max-width: 46em;" data-i18n="mob.visit"><strong>Your visit key:</strong> scan the QR on a friend’s TV and use your sources, IPTV and profiles there for 1 to 24 hours. You can vote in “What shall we watch?” rooms and join prediction pools too. <a href="guides/use-your-watchbridge-on-a-friends-tv.html">How a visit works</a>.</p>
   </div>
 </section>
 
@@ -275,7 +286,7 @@
   </details>
   <details>
     <summary data-i18n="faq.q4">Do I need WatchBridge TV to use it?</summary>
-    <p data-i18n="faq.a4">No, it works on its own. If you also use WatchBridge TV with the same email, you can send a movie, a series or a live channel from the phone to the TV, and ask the TV to record a channel.</p>
+    <p data-i18n="faq.a4">No, it works on its own, with its own player, your IPTV list, sports and Multiview. If you also use WatchBridge TV with the same email, you can send a movie, a series or a live channel to the TV, ask it to record and visit a friend’s TV.</p>
   </details>
   <details>
     <summary data-i18n="faq.q5">How many channels can I watch at once?</summary>
@@ -365,11 +376,21 @@
       "ft.legal1": "WatchBridge Mobile es un reproductor y mando independiente. No aloja, almacena, distribuye ni ofrece películas, series, emisiones, canales ni ningún otro contenido audiovisual: tú añades tus propias listas de tu propio proveedor.",
       "ft.legal2": "No está afiliada, patrocinada ni respaldada por Nuvio, Stremio, Plex, Jellyfin, TiviMate ni ningún proveedor de IPTV; esos nombres son marcas de sus respectivos propietarios.",
       /*/WBH-DICT*/
-      "mob.visit": "<strong>Llave de visita:</strong> escanea el QR de la TV de un amigo y usa allí tus fuentes, IPTV y perfiles de 1 a 24 horas (su TV necesita la 1.8.65 o posterior). También puedes votar en las salas «¿Qué vemos hoy?». <a href=\"guides/use-your-watchbridge-on-a-friends-tv.html\">Cómo funciona la visita</a>.",
+      "mshot.c6": "Multiview con hasta tres canales",
+      "mshot.c5": "El reproductor, con fuentes, audio y subtítulos",
+      "mshot.c4": "Continuar viendo y recomendaciones",
+      "mshot.c3": "Los partidos de hoy en tus canales",
+      "mshot.c2": "Tu lista IPTV con su guía",
+      "mshot.c1": "Decide y velo aquí o envíalo a la tele",
+      "fcopyb": "Pasa tus fuentes, listas IPTV y guías a una tele u otro móvil, o desde ellos, con un código de un solo uso.",
+      "fcopy": "Copiar ajustes",
+      "fplayerb": "Películas y series desde las fuentes que añadas: cambia de fuente, audio o subtítulos mientras ves, y sigue en una ventana flotante al salir de la app.",
+      "fplayer": "Reproductor propio",
+      "mob.visit": "<strong>Llave de visita:</strong> escanea el QR de la TV de un amigo y usa allí tus fuentes, IPTV y perfiles de 1 a 24 horas. También puedes votar en las salas «¿Qué vemos hoy?» y entrar en porras. <a href=\"guides/use-your-watchbridge-on-a-friends-tv.html\">Cómo funciona la visita</a>.",
       "cta2": "Descargar el APK",
       "eyebrow": "Móvil y tablet Android",
-      "h1": "WatchBridge Mobile para Android: tu IPTV y tu TV en el bolsillo",
-      "lede1": "Un reproductor para <strong style=\"color: #E8E9EB;\">tu propia lista M3U o Xtream</strong> en móviles y tablets Android: guía de TV con desplazamiento, eventos deportivos con marcador en directo, hasta tres canales a la vez y un botón para enviar lo que ves a tu TV. La misma cuenta que WatchBridge TV.",
+      "h1": "WatchBridge Mobile: la app entera, no solo un mando",
+      "lede1": "Un reproductor para películas y series desde <strong>tus fuentes</strong> y para <strong>tu lista M3U o Xtream</strong>, con guía de TV, eventos deportivos, Multiview y un botón para enviar a la tele lo que estás mirando. La misma cuenta que WatchBridge TV.",
       "ios": "WatchBridge Mobile es para Android. Todavía no hay app para iPhone, pero con un iPhone puedes votar en las salas «¿Qué vemos hoy?» desde el navegador.",
       "lede2": "2 días gratis, sin tarjeta. Después, 4,99 € una sola vez, para todos tus dispositivos.",
       "cta": "Descargar el APK",
@@ -389,7 +410,7 @@
       "fEyebrow": "Qué hace",
       "fH2": "Todo lo que usas en la TV, a un toque",
       "fguide": "Guía de TV con desplazamiento",
-      "fguideb": "Canales a la izquierda y programas en una línea de tiempo, con lo que se emite ahora y lo siguiente. Búsqueda, grupos, favoritos y una fila «Seguir viendo» con tus últimos canales.",
+      "fguideb": "Canales a la izquierda y programas en una línea de tiempo, con lo que hay ahora y después. Búsqueda, grupos, favoritos y una fila de «Continuar viendo» con tus últimos canales. Deja solo los canales con guía, o asígnasela a mano.",
       "fvoice": "Búsqueda por voz y de programas",
       "fvoiceb": "Toca el micrófono y di un canal, un programa, un partido, una película o una serie. El buscador de canales también encuentra programas y partidos de las próximas 12 horas, con un aviso para los que aún no han empezado.",
       "ftonight": "Mejores películas hoy",
@@ -403,10 +424,6 @@
       "frec": "Graba en tu TV",
       "frecb": "Desde el móvil, pide a tu TV que grabe un canal de 30 minutos a 3 horas. Se guarda en la TV y lo ves después.",
       "flib": "Tu biblioteca y recomendaciones",
-      "mshot.home": "Inicio: Continuar viendo y recomendaciones",
-      "mshot.detail": "Una ficha para cada título",
-      "mshot.picker": "¿Quién está viendo? Un perfil por persona",
-      "mshot.profile": "Cambia, crea o edita perfiles en Ajustes",
       "flibb": "Películas, series, Mi lista e historial sincronizados con tus TVs, y una ficha para cada título. Elige qué app lo abre: Nuvio, Stremio, Plex, Jellyfin y más.",
       "hEyebrow": "Junto a WatchBridge TV",
       "hH2": "Una cuenta, todas las pantallas",
@@ -429,12 +446,12 @@
       "faq.q3": "¿Funciona en tablets?",
       "faq.a3": "Sí. Es la misma app para móviles y tablets Android (Android 7.0 o superior), en horizontal y en vertical.",
       "faq.q4": "¿Necesito WatchBridge TV para usarla?",
-      "faq.a4": "No, funciona sola. Si también usas WatchBridge TV con el mismo correo, puedes enviar una película, una serie o un canal en directo del móvil a la TV, y pedirle que grabe un canal.",
+      "faq.a4": "No, funciona sola, con su reproductor, tu lista IPTV, deportes y Multiview. Si además usas WatchBridge TV con el mismo correo, puedes enviar una película, una serie o un canal a la tele, pedirle que grabe e ir de visita a la de un amigo.",
       "faq.q5": "¿Cuántos canales puedo ver a la vez?",
       "faq.a5": "Hasta 3 en Multiview. Solo uno tiene sonido; toca otra pantalla para pasarle el sonido. Tu fuente puede limitar cuántos canales deja abrir a la vez.",
       "badge.link": "<img src=\"google-play-badge-es.png\" alt=\"Disponible en Google Play\" width=\"165\" height=\"64\" style=\"height: 64px; width: auto;\">",
   });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=c96ec0ef" defer></script></body>
+<script src="/help.js?v=1fdc7f5d" defer></script></body>
 </html>

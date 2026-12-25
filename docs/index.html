@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WatchBridge TV — Press play, watch in your language | Google TV &amp; Fire TV</title>
-<meta name="description" content="Plays your own sources in your language or opens recommendations in your player, with IPTV guide, group voting and guest profile. 2 days free, €4.99 once.">
+<meta name="description" content="Films and series from your sources, your IPTV list as a TV guide, and Google TV recommendations opened where you choose. 2 days free, €4.99 once.">
 <link rel="canonical" href="https://watchbridge.app/">
 <link rel="alternate" hreflang="en" href="https://watchbridge.app/">
 <link rel="alternate" hreflang="es" href="https://watchbridge.app/es/">
@@ -13,18 +13,18 @@
 <meta property="og:url" content="https://watchbridge.app/">
 <meta property="og:site_name" content="WatchBridge">
 <meta property="og:title" content="WatchBridge TV — Press play, watch in your language | Google TV &amp; Fire TV">
-<meta property="og:description" content="Plays your own sources in your language or opens recommendations in your player, with IPTV guide, group voting and guest profile. 2 days free, €4.99 once.">
+<meta property="og:description" content="Films and series from your sources, your IPTV list as a TV guide, and Google TV recommendations opened where you choose. 2 days free, €4.99 once.">
 <meta property="og:image" content="https://watchbridge.app/og-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="WatchBridge TV home screen with a Continue watching row and Recommended for you suggestions">
+<meta property="og:image:alt" content="WatchBridge — Press play, in your language. The WatchBridge TV home screen with a featured film and new releases">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="WatchBridge TV — Press play, watch in your language | Google TV &amp; Fire TV">
-<meta name="twitter:description" content="Plays your own sources in your language or opens recommendations in your player, with IPTV guide, group voting and guest profile. 2 days free, €4.99 once.">
+<meta name="twitter:description" content="Films and series from your sources, your IPTV list as a TV guide, and Google TV recommendations opened where you choose. 2 days free, €4.99 once.">
 <meta name="twitter:image" content="https://watchbridge.app/og-en.jpg">
-<meta name="twitter:image:alt" content="WatchBridge TV home screen with a Continue watching row and Recommended for you suggestions">
-<link rel="preload" as="image" href="watchbridge-promo-4-poster.jpg" fetchpriority="high">
+<meta name="twitter:image:alt" content="WatchBridge — Press play, in your language. The WatchBridge TV home screen with a featured film and new releases">
+<link rel="preload" as="image" href="shot-tv-home.jpg" data-es-href="shot-tv-home-es.jpg" fetchpriority="high">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -42,7 +42,7 @@
     "https://www.youtube.com/@WatchBridgeTv"
   ],
   "image": "https://watchbridge.app/og-image.jpg",
-  "description": "Plays your own sources in your language or opens recommendations in your player, with IPTV guide, group voting and guest profile. 2 days free, €4.99 once.",
+  "description": "Films and series from your sources, your IPTV list as a TV guide, and Google TV recommendations opened where you choose. 2 days free, €4.99 once.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Android TV, Google TV, Fire TV",
   "offers": {
@@ -57,19 +57,19 @@
   ],
   "downloadUrl": "https://github.com/Yushetf33/WatchBridge/releases/latest",
   "screenshot": [
-    "https://watchbridge.app/screenshot-home.jpg",
-    "https://watchbridge.app/screenshot-calendar.jpg",
-    "https://watchbridge.app/screenshot-search.jpg"
+    "https://watchbridge.app/shot-tv-home.jpg",
+    "https://watchbridge.app/shot-tv-title.jpg",
+    "https://watchbridge.app/shot-tv-guide.jpg"
   ],
   "featureList": [
     "Built-in player for films and series from sources you add",
-    "Voting rooms from guests' phones and a temporary visit profile (APK)",
+    "Voting rooms and prediction pools from guests' phones, a temporary visit profile and copying your settings to another device",
     "Opens Google TV and Fire TV recommendations in Nuvio, Stremio, Plex, Jellyfin, WuPlay or Wholphin",
     "Voice search that opens the title in your player",
     "Recommended for you, Continue watching, My list and a calendar of next episodes",
     "Phone and tablet companion app with Send to TV",
     "Live TV guide (EPG) for your own IPTV list: M3U link, Xtream Codes, Stalker portal or M3U file, program alerts, live football scores and voice search for channels, programs and matches",
-    "IPTV favorites, groups, several lists, last-channel button, parental control with a PIN, two-channel Multiview and provider catch-up"
+    "IPTV favorites, groups, several lists, manual guide matching, parental control with a PIN, Multiview with up to four channels and provider catch-up"
   ],
   "publisher": {
     "@type": "Organization",
@@ -90,6 +90,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. WatchBridge provides and sells no movies, series, channels or lists. You bring your own sources and IPTV list, or it opens titles in apps you already have."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WatchBridge gives you the screen and the player, but no films or series. A source is a service you add yourself that finds links for each title, the same way your IPTV list is what provides your channels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Real-Debrid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Sources that return direct HTTP links play without it. What cannot be played inside WatchBridge today are results that are torrents. No debrid account is included or sold."
       }
     },
     {
@@ -118,10 +134,10 @@
     },
     {
       "@type": "Question",
-      "name": "What happens to my data when I visit another TV?",
+      "name": "Does WatchBridge Mobile work without a TV?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your sources, IPTV lists with their guide and profiles travel encrypted to that TV and are used only for the time you choose, 1 to 24 hours. Meanwhile that TV can show your history and My list, and what you watch is saved to your account. When the visit ends, the TV removes your data. Privacy policy."
+        "text": "Yes. It has its own player, your IPTV list with its guide, sports events and multiview. With WatchBridge on a TV you can also send titles to it, ask it to record and visit a friend’s TV."
       }
     },
     {
@@ -134,10 +150,42 @@
     },
     {
       "@type": "Question",
+      "name": "What if a channel has no guide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can match it by hand with the guide of another channel, keep only the channels that have one with “With guide only”, or watch it as it is: it shows as live with no guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move my setup to another TV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. “Copy settings to another device” shows a single-use code or QR that carries your sources, IPTV lists and guides. History, My list and profiles follow your account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the prediction pool work on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Guests join from the browser, with nothing to install and no account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my data when I visit another TV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your sources, IPTV lists with their guide and profiles travel encrypted to that TV and are used only for the time you choose, 1 to 24 hours. Meanwhile that TV can show your history and My list, and what you watch is saved to your account. When the visit ends, the TV removes your data. Privacy policy."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Why does it ask for Accessibility on Google TV?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only to notice when you click a recommendation card on your home screen, so it can open that title. It is limited to the TV launchers and does not read what is inside other apps."
+        "text": "Only to notice when you click a recommendation card on your home screen, so it can open that title. For a few seconds after that it also looks at which app comes to the front, so a streaming service’s app cannot cover what you asked for. It does not read what is inside other apps. Technical details in the privacy policy."
       }
     },
     {
@@ -151,23 +199,19 @@
   ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "name": "WatchBridge TV — 1-minute tour",
-  "description": "WatchBridge TV opens your Google TV recommendations, voice searches and Surprise me picks in the player you choose, and syncs with your phone: recommendations, My list, calendar, plus an IPTV guide with favorites and two-channel Multiview.",
-  "thumbnailUrl": "https://watchbridge.app/watchbridge-promo-4-poster.jpg",
-  "uploadDate": "2026-10-04T12:00:00+02:00",
-  "contentUrl": "https://watchbridge.app/watchbridge-promo-4.mp4",
-  "duration": "PT1M18S"
-}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=9">
-<style>.hero .honest { margin: -18px 0 26px; font-size: 14.5px; color: var(--muted); max-width: 34em; }</style>
+<style>.hero .honest { margin: -18px 0 26px; font-size: 14.5px; color: var(--muted); max-width: 34em; }
+  .band-media.shots { display: grid; gap: 14px; }
+  .path .h3 + p { color: var(--muted); margin-bottom: 16px; }
+  .pool-rules { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 9%; border: 1px solid var(--line); background: #0B0D12; }
+  .pool-rules div { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid #262B37; color: #fff; font-size: 15px; }
+  .pool-rules div:last-child { border-bottom: 0; }
+  .pool-rules b { color: #F5B544; white-space: nowrap; }
+  .phone-shots + .two { margin-top: 40px; gap: 24px; }
+  #mobile .lede { max-width: 40em; }</style>
 <!--WBH-CSS--><style>
   html { scroll-padding-top: 84px; }
   .wbh { position: sticky; top: 0; z-index: 100; background: #14120D; border-bottom: 1px solid #2E2A20; font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; }
@@ -229,7 +273,7 @@
     <div>
       <p class="kicker" data-i18n="hero.kicker">Google TV · Android TV · Fire TV</p>
       <h1 class="h1" data-i18n="hero.h1">Press play. The right source, in <mark class="sub">your language</mark>.</h1>
-      <p class="lede" data-i18n="hero.sub">Recommendations, your own sources, your IPTV guide and movie night with friends: one app for Google TV and Fire TV.</p>
+      <p class="lede" data-i18n="hero.sub">Films and series from your sources, your IPTV list as a TV guide and Google TV recommendations opening wherever you choose. On the TV and on your phone, with the same account.</p>
       <p class="honest" data-i18n="hero.honest">You bring your sources and lists: WatchBridge includes no movies, series or channels.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dhome-hero" target="_blank" rel="noopener" data-i18n="hero.cta">Try free on Google Play</a>
@@ -237,14 +281,14 @@
         <a class="arrow-link" href="#paths" data-i18n="cta.see">See how it works</a>
       </div>
       <p class="facts">
-        <span data-i18n="hero.f1">2 days free, no card</span>
-        <span data-i18n="hero.f2">€4.99 once, no subscription</span>
-        <span data-i18n="hero.f3">Up to 5 TVs + your Android phone</span>
+        <span data-i18n="hero.f1">2 days free</span>
+        <span data-i18n="hero.f2">One payment</span>
+        <span data-i18n="hero.f3">Up to 5 TVs + 3 phones</span>
       </p>
     </div>
     <figure class="fig hero-video">
-      <video controls playsinline preload="metadata" poster="watchbridge-promo-4-poster.jpg" data-es-src="/watchbridge-promo-4-es.mp4" data-es-poster="/watchbridge-promo-4-es-poster.jpg" aria-label="WatchBridge TV — 1-minute tour"><source src="watchbridge-promo-4.mp4" type="video/mp4"></video>
-      <figcaption><span data-i18n="hero.videocap">1 minute · captioned</span> · <a href="https://www.youtube.com/watch?v=S-EAz-bZhwE" target="_blank" rel="noopener" data-i18n="hero.fulltour">Watch the full tour (13 min)</a></figcaption>
+      <img src="shot-tv-home.jpg" data-es-src="shot-tv-home-es.jpg" width="1600" height="900" fetchpriority="high" alt="WatchBridge TV home screen on a Google TV: a featured film and rows of new releases">
+      <figcaption><a href="https://www.youtube.com/watch?v=S-EAz-bZhwE" target="_blank" rel="noopener" data-i18n="hero.fulltour">Watch the full tour (13 min)</a></figcaption>
     </figure>
   </div>
 </section>
@@ -266,41 +310,57 @@
       <p class="kicker"><span class="num">01</span><span data-i18n="paths.k">Three paths</span></p>
       <div><h2 class="h2" data-i18n="paths.h2">Use one, two or all three</h2></div>
     </div>
-    <div class="paths">
-      <article class="path">
-        <div class="media"><img src="shot-watch.jpg" width="1920" height="1080" loading="lazy" alt="A film’s page in WatchBridge TV with the Play button"></div>
+    <div class="band">
+      <div>
+        <p class="kicker" data-i18n="path1.k">Watch here</p>
         <h3 class="h3" data-i18n="path1.h">Watch films and series here</h3>
         <ul class="ticks">
           <li data-i18n="path1.t1">Press play and it plays inside WatchBridge, from the sources you add</li>
-          <li data-i18n="path1.t2">If a source fails, it moves to another one and carries on where you were</li>
-          <li data-i18n="path1.t3">Starts with the source in your language *</li>
-          <li data-i18n="path1.t4">Learns which sources work on your TV and remembers subtitles per series *</li>
+          <li data-i18n="path1.t2">Sources in your language go first, and the ones that work well on your TV move up</li>
+          <li data-i18n="path1.t3">Change source without losing your place; if one fails, it tries the next</li>
+          <li data-i18n="path1.t4">Subtitles remembered for each series</li>
+          <li data-i18n="path1.t5">Set it as your default player and recommendations play right here</li>
         </ul>
-        <p class="note play-pending" data-i18n="path1.note">* In the APK today; on Google Play with the next update.</p>
         <p class="links"><a class="arrow-link" href="features.html#play" data-i18n="path1.l">How the player works</a></p>
-      </article>
-      <article class="path">
-        <div class="media"><video controls playsinline preload="none" poster="clip-multiview-poster.jpg" data-es-src="/clip-multiview-es.mp4" data-es-poster="/clip-multiview-es-poster.jpg" aria-labelledby="path2-h"><source src="clip-multiview.mp4" type="video/mp4"></video></div>
-        <h3 class="h3" id="path2-h" data-i18n="path2.h">Your IPTV as a TV guide</h3>
+      </div>
+      <div class="band-media shots">
+        <figure class="fig"><img src="shot-tv-title.jpg" data-es-src="shot-tv-title-es.jpg" width="1600" height="900" loading="lazy" alt="A film page in WatchBridge TV with the Play button and similar films"></figure>
+        <figure class="fig"><img src="shot-tv-player.jpg" data-es-src="shot-tv-player-es.jpg" width="1600" height="900" loading="lazy" alt="The WatchBridge TV player with audio, subtitles and switch source buttons"></figure>
+      </div>
+    </div>
+    <div class="band flip">
+      <div>
+        <p class="kicker" data-i18n="path2.k">IPTV</p>
+        <h3 class="h3" data-i18n="path2.h">Your IPTV as a TV guide</h3>
         <ul class="ticks">
           <li data-i18n="path2.t1">Guide with now and next, favorites and groups</li>
-          <li data-i18n="path2.t2">Sports with live scores, two channels at once and recording</li>
-          <li data-i18n="path2.t3">Say “play La Sexta”, or search Google for a match and watch it from your list</li>
-          <li data-i18n="path2.t4">Bring your M3U, Xtream or Stalker list: no channels included</li>
+          <li data-i18n="path2.t2">A channel without a guide? Match it by hand, or keep only the ones that have it with “With guide only”</li>
+          <li data-i18n="path2.t3">Sports with live scores, up to four channels at once and recording</li>
+          <li data-i18n="path2.t4">Say “play La Sexta”, or search Google for a match and watch it from your list</li>
+          <li data-i18n="path2.t5">Bring your M3U, Xtream or Stalker list: no channels included</li>
         </ul>
+        <p class="note" style="margin-bottom: 22px;" data-i18n="path2.note">Four at once needs a TV that can handle it and a provider that allows that many connections.</p>
         <p class="links"><a class="arrow-link" href="iptv.html" data-i18n="path2.l">See the IPTV guide</a></p>
-      </article>
-      <article class="path">
-        <div class="media"><video controls playsinline preload="none" poster="demo-poster.jpg" data-es-src="/demo-es.mp4" data-es-poster="/demo-es-poster.jpg" aria-labelledby="path3-h"><source src="demo.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="band-media shots">
+        <figure class="fig"><img src="shot-tv-guide.jpg" data-es-src="shot-tv-guide-es.jpg" width="1600" height="900" loading="lazy" alt="The WatchBridge TV guide: channels on the left and programmes on a timeline"></figure>
+        <figure class="fig"><img src="shot-tv-multiview.jpg" data-es-src="shot-tv-multiview-es.jpg" width="1600" height="900" loading="lazy" alt="Multiview with four channels on screen at once"></figure>
+      </div>
+    </div>
+    <div class="band">
+      <div>
+        <p class="kicker" data-i18n="path3.k">Google TV</p>
         <h3 class="h3" id="path3-h" data-i18n="path3.h">Have Google TV open your apps</h3>
         <ul class="ticks">
-          <li data-i18n="path3.t1">Recommendations open in Nuvio, Stremio, Plex, Jellyfin and more</li>
+          <li data-i18n="path3.t1">Recommendations open in Nuvio, Stremio, Plex, Jellyfin and more, or in WatchBridge itself</li>
+          <li data-i18n="path3.t5">It opens almost at once and stays there, even if the streaming service’s app tries to jump in front</li>
           <li data-i18n="path3.t2">Remakes and same-named titles are told apart</li>
           <li data-i18n="path3.t3">One player for everything, or one for films and another for series</li>
           <li data-i18n="path3.t4">Also on the Projectivy and Monet launchers</li>
         </ul>
         <p class="links"><a class="arrow-link" href="features.html#recs" data-i18n="path3.l">How it opens your apps</a></p>
-      </article>
+      </div>
+      <div class="band-media"><figure class="fig"><video controls playsinline preload="none" poster="demo-poster.jpg" data-es-src="/demo-es.mp4" data-es-poster="/demo-es-poster.jpg" aria-labelledby="path3-h"><source src="demo.mp4" type="video/mp4"></video></figure></div>
     </div>
   </div>
 </section>
@@ -308,50 +368,80 @@
 <section class="sec" id="together">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker" data-i18n="tog.k">New · Together</p>
+      <p class="kicker"><span class="num">02</span><span data-i18n="tog.k">Together</span></p>
       <div><h2 class="h2" data-i18n="tog.h2">Movie night without the argument</h2></div>
     </div>
-    <div class="two">
-      <div>
+    <div class="paths">
+      <article class="path">
+        <div class="media"><img src="shot-tv-room.jpg" data-es-src="shot-tv-room-es.jpg" width="1600" height="900" loading="lazy" alt="The result of a What shall we watch room: the winning film with its Watch button"></div>
         <h3 class="h3" data-i18n="tog.room.h">What shall we watch?</h3>
-        <p class="lede" style="margin-top: 14px;" data-i18n="tog.room.p">Create a room on the TV and everyone votes from their phone, iPhone included, with nothing to install. The TV shows the title that fits the group best, ready to play. Voting does not touch your history.</p>
+        <p data-i18n="tog.room.p">Create a room on the TV and everyone votes from their phone, iPhone included, with nothing to install. The TV shows the winner, ready to play. Voting does not touch your history.</p>
         <p class="links"><a class="arrow-link" href="guides/movie-night-vote-from-your-phone.html" data-i18n="tog.room.l">How to run a room</a></p>
-      </div>
-      <div>
-        <h3 class="h3" data-i18n="tog.visit.h">Your WatchBridge on a friend’s TV</h3>
-        <p class="lede" style="margin-top: 14px;" data-i18n="tog.visit.p">Bring your sources, your IPTV guide and your profiles for 1 to 24 hours, approved from your Android phone. When you leave, it is wiped from their TV. You both need an active trial or licence; only with people you trust.</p>
-        <p class="links"><a class="arrow-link" href="guides/use-your-watchbridge-on-a-friends-tv.html" data-i18n="tog.visit.l">How a visit works</a></p>
-      </div>
+      </article>
+      <article class="path">
+        <div class="media">
+          <div class="pool-rules">
+            <div><span data-i18n="tog.pool.r1">Exact score</span><b data-i18n="tog.pool.p1">5 points</b></div>
+            <div><span data-i18n="tog.pool.r2">Right winner or draw</span><b data-i18n="tog.pool.p2">3 points</b></div>
+            <div><span data-i18n="tog.pool.r3">Each team’s goals right</span><b data-i18n="tog.pool.p3">+1 point</b></div>
+          </div>
+        </div>
+        <h3 class="h3" data-i18n="tog.pool.h">Prediction pool with friends</h3>
+        <p data-i18n="tog.pool.p">Start one from a match in your sports events. Everyone predicts the score from their phone, with nothing to install, and the standings show on the TV. No money and no prizes.</p>
+        <p class="links"><a class="arrow-link" href="features.html#together" data-i18n="tog.pool.l">How the pool works</a></p>
+      </article>
+      <article class="path">
+        <div class="media"><img src="shot-copy-card.jpg" data-es-src="shot-copy-card-es.jpg" width="854" height="480" loading="lazy" alt="WatchBridge Mobile screen to copy your settings to another device with a single-use code"></div>
+        <h3 class="h3" data-i18n="tog.visit.h">Visit, or copy your settings</h3>
+        <p data-i18n="tog.visit.p">Take your sources, IPTV guide and profiles to a friend’s TV for 1 to 24 hours; when you leave, they are wiped from it. Or copy sources, lists and guides to another TV or phone with a single-use code. Only with people you trust.</p>
+        <p class="links"><a class="arrow-link" href="guides/use-your-watchbridge-on-a-friends-tv.html" data-i18n="tog.visit.l">How a visit works</a> <a class="arrow-link" href="guides/copy-watchbridge-settings-to-another-tv.html" data-i18n="tog.copy.l">How to copy your settings</a></p>
+      </article>
     </div>
-    <p class="note play-pending" style="margin-top: 26px;" data-i18n="soon.tog">Both are in the APK now (version 1.8.65 or later) and reach Google Play with the next update.</p>
   </div>
 </section>
 
 <section class="sec" id="mobile">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="num">02</span><span data-i18n="mobile.k">On your phone</span></p>
-      <div><h2 class="h2" data-i18n="mobile.h2">WatchBridge Mobile for Android</h2></div>
+      <p class="kicker"><span class="num">03</span><span data-i18n="mobile.k">On your phone</span></p>
+      <div><h2 class="h2" data-i18n="mobile.h2">WatchBridge Mobile: the whole app, not just a remote</h2><p class="lede" data-i18n="mobile.p1">It works on its own, with its own player and your IPTV list. And if you have a TV with WatchBridge, you send it whatever you are looking at, with the same history, list and recommendations.</p></div>
     </div>
-    <div class="mobile-grid">
+    <p class="note" data-i18n="mobile.ios"><strong>WatchBridge Mobile is for Android.</strong> Have an iPhone? There is no iOS app yet, but you can vote in “What shall we watch?” rooms from the browser, with nothing to install.</p>
+    <div class="phone-shots">
+      <figure class="fig"><img src="shot-m-title.jpg" data-es-src="shot-m-title-es.jpg" width="640" height="1138" loading="lazy" alt="A film page in WatchBridge Mobile with the Watch and Send to TV buttons"><figcaption data-i18n="mobile.c1">Decide, then watch it on the phone or send it to the TV</figcaption></figure>
+      <figure class="fig"><img src="shot-m-guide.jpg" data-es-src="shot-m-guide-es.jpg" width="640" height="1138" loading="lazy" alt="The WatchBridge Mobile channel list with the current programme and the With guide only filter"><figcaption data-i18n="mobile.c2">Your IPTV list with its guide</figcaption></figure>
+      <figure class="fig"><img src="shot-m-sport.jpg" data-es-src="shot-m-sport-es.jpg" width="640" height="1138" loading="lazy" alt="Sports events in WatchBridge Mobile with today’s matches"><figcaption data-i18n="mobile.c3">Today’s matches from your channels</figcaption></figure>
+      <figure class="fig"><img src="shot-m-home.jpg" data-es-src="shot-m-home-es.jpg" width="640" height="1138" loading="lazy" alt="WatchBridge Mobile home screen with a featured film and Continue watching"><figcaption data-i18n="mobile.c4">Continue watching and recommendations, synced with the TV</figcaption></figure>
+    </div>
+    <div class="two">
+      <figure class="fig"><img src="shot-m-player.jpg" data-es-src="shot-m-player-es.jpg" width="1600" height="900" loading="lazy" alt="The WatchBridge Mobile player with sources, audio and subtitles"><figcaption data-i18n="mobile.c5">Its own player: change source, audio and subtitles, and keep watching in a floating window</figcaption></figure>
+      <figure class="fig"><img src="shot-m-multiview.jpg" data-es-src="shot-m-multiview-es.jpg" width="1600" height="900" loading="lazy" alt="Multiview on a phone with three channels"><figcaption data-i18n="mobile.c6">Multiview with up to three channels</figcaption></figure>
+    </div>
+    <p style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center;">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dhome-mobile" target="_blank" rel="noopener" data-i18n="cta.beta_mobile">Try it on your phone (Google Play)</a>
+      <a class="arrow-link" href="https://github.com/Yushetf33/WatchBridge-Mobile/releases/latest/download/app-release.apk" data-i18n="cta.download_mobile">Phone APK</a>
+      <a class="arrow-link" href="mobile.html" data-i18n="mobile.more2">Everything the phone app does</a>
+    </p>
+  </div>
+</section>
+
+<section class="sec" id="settings">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span class="num">04</span><span data-i18n="set.k">Settings</span></p>
+      <div><h2 class="h2" data-i18n="set.h2">Settings you can understand</h2></div>
+    </div>
+    <div class="band">
       <div>
-        <p class="lede" data-i18n="mobile.ios"><strong>WatchBridge Mobile is for Android.</strong> Have an iPhone? There is no iOS app yet, but you can vote in “What shall we watch?” rooms from the browser, with nothing to install.</p>
-        <p style="margin: 18px 0 22px; color: var(--muted);" data-i18n="mobile.p1">The same history, list and recommendations as your TV. Find something on your phone and send it to the TV with one tap.</p>
         <ul class="ticks">
-          <li data-i18n="mobile.b1">Films, Series, My list and History, same as on the TV</li>
-          <li data-i18n="mobile.b4">Send a title or a channel from your list to the TV</li>
-          <li data-i18n="mobile.b5">Visit a friend’s TV with your sources and profiles (their TV needs version 1.8.65 or later)</li>
+          <li data-i18n="set.t1">Search for a setting by name</li>
+          <li data-i18n="set.t2">What you use most, up front</li>
+          <li data-i18n="set.t3">Grouped by what you want to do: watch here, your IPTV guide, or Google TV opening your apps</li>
+          <li data-i18n="set.t4">Profiles, visit and the things you do together in one place</li>
+          <li data-i18n="set.t5">Copy your settings to another TV or phone from there</li>
         </ul>
-        <p style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center;">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.tunombre.tvbridge.mobile.play&amp;referrer=utm_source%3Dwatchbridge.app%26utm_medium%3Dweb%26utm_campaign%3Dhome-mobile" target="_blank" rel="noopener" data-i18n="cta.beta_mobile">Try it on your phone (Google Play)</a>
-          <a class="arrow-link" href="https://github.com/Yushetf33/WatchBridge-Mobile/releases/latest/download/app-release.apk" data-i18n="cta.download_mobile">Phone APK</a>
-          <a class="arrow-link" href="mobile.html" data-i18n="mobile.more2">Everything the phone app does</a>
-        </p>
       </div>
-      <figure class="fig">
-        <video controls playsinline preload="none" poster="mobile_demo_phone_v3-poster.jpg" aria-labelledby="fig4"><source src="mobile_demo_phone_v3.mp4" type="video/mp4"></video>
-        <figcaption id="fig4" data-i18n="mobile.vcap">WatchBridge Mobile on a phone</figcaption>
-      </figure>
+      <div class="band-media"><figure class="fig"><img src="shot-tv-settings.jpg" data-es-src="shot-tv-settings-es.jpg" width="1600" height="900" loading="lazy" alt="WatchBridge TV settings with a search, the most used options and groups by task"></figure></div>
     </div>
   </div>
 </section>
@@ -359,7 +449,7 @@
 <section class="sec" id="compat">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="num">03</span><span data-i18n="compat.k">Compatibility</span></p>
+      <p class="kicker"><span class="num">05</span><span data-i18n="compat.k">Compatibility</span></p>
       <div><h2 class="h2" data-i18n="compat.h2">What it does with each app</h2></div>
     </div>
     <table class="tbl">
@@ -382,7 +472,7 @@
 <section class="sec" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="num">04</span><span data-i18n="price.k">Price</span></p>
+      <p class="kicker"><span class="num">06</span><span data-i18n="price.k">Price</span></p>
       <div><h2 class="h2" data-i18n="price.h2">Pay once. No subscription.</h2></div>
     </div>
     <div class="price">
@@ -412,7 +502,7 @@
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker"><span class="num">05</span><span data-i18n="faq.k">Questions</span></p>
+      <p class="kicker"><span class="num">07</span><span data-i18n="faq.k">Questions</span></p>
       <div><h2 class="h2" data-i18n="faq.h2">Questions people ask</h2></div>
     </div>
     <div class="faq-list">
@@ -421,32 +511,56 @@
       <p data-i18n="faq.a1">No. WatchBridge provides and sells no movies, series, channels or lists. You bring your own sources and IPTV list, or it opens titles in apps you already have.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q2">Do I need Nuvio, Stremio or another app?</summary>
-      <p data-i18n="faq.a2">Not if you play inside WatchBridge with sources you add yourself. If you prefer your own player, it opens titles in Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin or Arvio, plus SmartTube or TizenTube Cobalt for YouTube on Google TV.</p>
+      <summary data-i18n="faq.q2">What is a source?</summary>
+      <p data-i18n="faq.a2">WatchBridge gives you the screen and the player, but no films or series. A source is a service you add yourself that finds links for each title, the same way your IPTV list is what provides your channels.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q3">Does it work on Fire TV?</summary>
-      <p data-i18n="faq.a3">Yes, with the APK and Fire TV mode, no root. Opening a recommendation is not instant as on Google TV: you hold on a card for a couple of seconds and confirm with OK. On Google TV you can install it from Google Play.</p>
+      <summary data-i18n="faq.q3">Do I need Real-Debrid?</summary>
+      <p data-i18n="faq.a3">No. Sources that return direct HTTP links play without it. What cannot be played inside WatchBridge today are results that are torrents. No debrid account is included or sold.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q4">Is there an iPhone app?</summary>
-      <p data-i18n="faq.a4">Not yet. WatchBridge Mobile is for Android. With an iPhone you can still vote in “What shall we watch?” rooms from the browser, with nothing to install.</p>
+      <summary data-i18n="faq.q4">Do I need Nuvio, Stremio or another app?</summary>
+      <p data-i18n="faq.a4">Not if you play inside WatchBridge with sources you add yourself. If you prefer your own player, it opens titles in Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin or Arvio, plus SmartTube or TizenTube Cobalt for YouTube on Google TV.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q5">What happens to my data when I visit another TV?</summary>
-      <p data-i18n="faq.a5">Your sources, IPTV lists with their guide and profiles travel encrypted to that TV and are used only for the time you choose, 1 to 24 hours. Meanwhile that TV can show your history and My list, and what you watch is saved to your account. When the visit ends, the TV removes your data. <a href="privacy.html">Privacy policy</a>.</p>
+      <summary data-i18n="faq.q5">Does it work on Fire TV?</summary>
+      <p data-i18n="faq.a5">Yes, with the APK and Fire TV mode, no root. Opening a recommendation is not instant as on Google TV: you hold on a card for a couple of seconds and confirm with OK. On Google TV you can install it from Google Play.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q6">Which IPTV lists work?</summary>
-      <p data-i18n="faq.a6">No channels or lists are included — you bring your own. WatchBridge accepts an M3U/M3U8 link, an Xtream Codes login (server, username, password), a Stalker portal (experimental) or an .m3u file, and shows them as a TV guide.</p>
+      <summary data-i18n="faq.q6">Is there an iPhone app?</summary>
+      <p data-i18n="faq.a6">Not yet. WatchBridge Mobile is for Android. With an iPhone you can still vote in “What shall we watch?” rooms from the browser, with nothing to install.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q7">Why does it ask for Accessibility on Google TV?</summary>
-      <p data-i18n="faq.a7">Only to notice when you click a recommendation card on your home screen, so it can open that title. It is limited to the TV launchers and does not read what is inside other apps. <a href="privacy.html">Technical details in the privacy policy</a>.</p>
+      <summary data-i18n="faq.q7">Does WatchBridge Mobile work without a TV?</summary>
+      <p data-i18n="faq.a7">Yes. It has its own player, your IPTV list with its guide, sports events and multiview. With WatchBridge on a TV you can also send titles to it, ask it to record and visit a friend’s TV.</p>
     </details>
     <details>
-      <summary data-i18n="faq.q8">How much is it after the trial?</summary>
-      <p data-i18n="faq.a8">€4.99 once, no subscription. There is no automatic charge: when the 2-day trial ends you pay once or stop using it.</p>
+      <summary data-i18n="faq.q8">Which IPTV lists work?</summary>
+      <p data-i18n="faq.a8">No channels or lists are included — you bring your own. WatchBridge accepts an M3U/M3U8 link, an Xtream Codes login (server, username, password), a Stalker portal (experimental) or an .m3u file, and shows them as a TV guide.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q9">What if a channel has no guide?</summary>
+      <p data-i18n="faq.a9">You can match it by hand with the guide of another channel, keep only the channels that have one with “With guide only”, or watch it as it is: it shows as live with no guide.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q10">Can I move my setup to another TV?</summary>
+      <p data-i18n="faq.a10">Yes. “Copy settings to another device” shows a single-use code or QR that carries your sources, IPTV lists and guides. History, My list and profiles follow your account.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q11">Does the prediction pool work on iPhone?</summary>
+      <p data-i18n="faq.a11">Yes. Guests join from the browser, with nothing to install and no account.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q12">What happens to my data when I visit another TV?</summary>
+      <p data-i18n="faq.a12">Your sources, IPTV lists with their guide and profiles travel encrypted to that TV and are used only for the time you choose, 1 to 24 hours. Meanwhile that TV can show your history and My list, and what you watch is saved to your account. When the visit ends, the TV removes your data. <a href="privacy.html">Privacy policy</a>.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q13">Why does it ask for Accessibility on Google TV?</summary>
+      <p data-i18n="faq.a13">Only to notice when you click a recommendation card on your home screen, so it can open that title. For a few seconds after that it also looks at which app comes to the front, so a streaming service’s app cannot cover what you asked for. It does not read what is inside other apps. <a href="privacy.html">Technical details in the privacy policy</a>.</p>
+    </details>
+    <details>
+      <summary data-i18n="faq.q14">How much is it after the trial?</summary>
+      <p data-i18n="faq.a14">€4.99 once, no subscription. There is no automatic charge: when the 2-day trial ends you pay once or stop using it.</p>
     </details>
     </div>
     <p style="margin: 28px 0 0 252px;"><a class="arrow-link" href="setup.html" data-i18n="faq.more">More answers and troubleshooting</a></p>
@@ -568,19 +682,18 @@
       "path3.t4": "También en los launchers Projectivy y Monet",
       "path3.t3": "Un reproductor para todo, o uno para películas y otro para series",
       "path3.t2": "Distingue remakes y títulos con el mismo nombre",
-      "path3.t1": "Las recomendaciones se abren en Nuvio, Stremio, Plex, Jellyfin y más",
+      "path3.t1": "Las recomendaciones se abren en Nuvio, Stremio, Plex, Jellyfin y más, o en la propia WatchBridge",
       "path3.h": "Que Google TV abra tus apps",
       "path2.l": "Ver la guía IPTV",
-      "path2.t4": "Trae tu lista M3U, Xtream o Stalker: no se incluyen canales",
-      "path2.t3": "Di «pon La Sexta», o busca un partido con Google y velo en tu lista",
-      "path2.t2": "Deporte con marcador, dos canales a la vez y grabaciones",
+      "path2.t4": "Di «pon La Sexta», o busca un partido con Google y velo en tu lista",
+      "path2.t3": "Deporte con marcador, hasta cuatro canales a la vez y grabaciones",
+      "path2.t2": "¿Un canal sin guía? Asígnasela a mano, o deja solo los que la tienen con «Solo con guía»",
       "path2.t1": "Guía con «ahora» y «a continuación», favoritos y grupos",
       "path2.h": "Tu IPTV como guía de tele",
       "path1.l": "Cómo funciona el reproductor",
-      "path1.note": "* Ya en el APK; en Google Play con la próxima actualización.",
-      "path1.t4": "Aprende qué fuentes van bien en tu TV y recuerda los subtítulos de cada serie *",
-      "path1.t3": "Empieza por la fuente en tu idioma *",
-      "path1.t2": "Si una fuente falla, cambia a otra y sigue por donde ibas",
+      "path1.t4": "Recuerda los subtítulos de cada serie",
+      "path1.t3": "Cambia de fuente sin perder por dónde ibas; si una falla, prueba la siguiente",
+      "path1.t2": "Primero van las fuentes en tu idioma, y suben las que funcionan bien en tu tele",
       "path1.t1": "Pulsa reproducir y suena dentro de WatchBridge, con las fuentes que tú añades",
       "path1.h": "Ver películas y series aquí",
       "paths.h2": "Usa uno, dos o los tres",
@@ -591,38 +704,20 @@
       "hero.fulltour": "Ver el tour completo (13 min)",
       "hero.apk": "APK para Fire TV",
       "hero.cta": "Probar gratis en Google Play",
-      "faq.q1": "¿WatchBridge incluye películas, series o canales?",
-      "faq.a1": "No. WatchBridge no ofrece ni vende películas, series, canales ni listas. Traes tus fuentes y tu lista IPTV, o abre los títulos en apps que ya tienes.",
-      "faq.q2": "¿Necesito Nuvio, Stremio u otra app?",
-      "faq.a2": "No si reproduces dentro de WatchBridge con fuentes que añades tú. Si prefieres tu reproductor, abre los títulos en Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin o Arvio, y en SmartTube o TizenTube Cobalt para YouTube en Google TV.",
-      "faq.q3": "¿Funciona en Fire TV?",
-      "faq.a3": "Sí, con el APK y el modo Fire TV, sin root. Abrir una recomendación no es instantáneo como en Google TV: mantienes la tarjeta un par de segundos y confirmas con OK. En Google TV puedes instalarla desde Google Play.",
-      "faq.q4": "¿Hay app para iPhone?",
-      "faq.a4": "Todavía no. WatchBridge Mobile es para Android. Con un iPhone puedes votar en las salas «¿Qué vemos hoy?» desde el navegador, sin instalar nada.",
-      "faq.q5": "¿Qué pasa con mis datos si voy de visita a otra TV?",
-      "faq.a5": "Tus fuentes, tus listas IPTV con su guía y tus perfiles viajan cifrados a esa TV y se usan solo el tiempo que elijas, de 1 a 24 horas. Mientras dura, esa TV puede mostrar tu historial y tu lista, y lo que veas se guarda en tu cuenta. Al terminar la visita, la TV borra tus datos. <a href=\"privacy.html\">Política de privacidad</a>.",
-      "faq.q6": "¿Qué listas IPTV funcionan?",
-      "faq.a6": "No se incluye ningún canal ni lista: traes la tuya. WatchBridge acepta un enlace M3U/M3U8, un acceso Xtream Codes (servidor, usuario y contraseña), un portal Stalker (experimental) o un archivo .m3u, y lo muestra como una guía de TV.",
-      "faq.q7": "¿Por qué pide Accesibilidad en Google TV?",
-      "faq.a7": "Solo para saber cuándo pulsas una tarjeta de recomendación en la pantalla de inicio y abrir ese título. Está limitado a los launchers de la TV y no lee lo que hay dentro de otras apps. <a href=\"privacy.html\">Detalles técnicos en la política de privacidad</a>.",
-      "faq.q8": "¿Cuánto cuesta después de la prueba?",
-      "faq.a8": "4,99 € una vez, sin suscripción. No hay ningún cargo automático: al acabar los 2 días de prueba pagas una vez o dejas de usarla.",
       "hero.kicker": "Google TV · Android TV · Fire TV",
       "hero.h1": "Pulsa reproducir. La fuente buena, en <mark class=\"sub\">tu idioma</mark>.",
-      "hero.sub": "Recomendaciones, tus fuentes, tu guía IPTV y noche de cine con amigos: una sola app para Google TV y Fire TV.",
+      "hero.sub": "Películas y series desde tus fuentes, tu lista IPTV como guía de tele y las recomendaciones de Google TV abiertas donde tú eliges. En TV y en el móvil, con la misma cuenta.",
       "cta.see": "Ver cómo funciona",
-      "hero.f1": "2 días gratis, sin tarjeta",
-      "hero.f2": "4,99 € una vez, sin suscripción",
-      "hero.f3": "Hasta 5 televisores + tu móvil Android",
+      "hero.f1": "2 días gratis",
+      "hero.f2": "Un solo pago",
+      "hero.f3": "Hasta 5 TV + 3 móviles",
       "hero.honest": "Traes tus fuentes y tus listas: WatchBridge no incluye películas, series ni canales.",
-      "tog.k": "Nuevo · Juntos",
+      "tog.k": "Juntos",
       "tog.h2": "Noche de cine sin discutir",
       "tog.room.h": "¿Qué vemos hoy?",
-      "tog.room.p": "Crea una sala en la TV y cada invitado vota desde su móvil, también iPhone, sin instalar nada. La TV muestra el título que mejor encaja con el grupo, listo para reproducir. Votar no toca tu historial.",
-      "tog.visit.h": "Tu WatchBridge en la TV de un amigo",
-      "tog.visit.p": "Llévate tus fuentes, tu guía IPTV y tus perfiles de 1 a 24 horas, aprobándolo desde tu móvil Android. Al salir, se borra de su TV. Los dos necesitáis prueba o licencia activa; solo con gente de confianza.",
-      "soon.tog": "Las dos ya están en el APK (versión 1.8.65 o posterior) y llegan a Google Play con la próxima actualización.",
-      "hero.videocap": "1 minuto · con rótulos",
+      "tog.room.p": "Crea una sala en la TV y cada invitado vota desde su móvil, también iPhone, sin instalar nada. La TV muestra la ganadora, lista para reproducir. Votar no toca tu historial.",
+      "tog.visit.h": "Ve de visita o copia tus ajustes",
+      "tog.visit.p": "Lleva tus fuentes, tu guía IPTV y tus perfiles a la tele de un amigo de 1 a 24 horas; al salir, se borran de ella. O copia fuentes, listas y guías a otra tele o móvil con un código de un solo uso. Solo con gente de confianza.",
       "proof.k1": "Visto en",
       "proof.lang": "",
       "compat.k": "Compatibilidad",
@@ -636,16 +731,12 @@
       "compat.note": "Sin afiliación con ninguna; los nombres son de sus dueños.",
       "compat.l": "Comparar los reproductores",
       "mobile.k": "En tu móvil",
-      "mobile.h2": "WatchBridge Mobile para Android",
-      "mobile.p1": "El mismo historial, lista y recomendaciones que en tu TV. Encuentra algo en el móvil y envíalo a la TV con un toque.",
-      "mobile.b1": "Películas, Series, Mi lista e Historial, igual que en la TV",
-      "mobile.b4": "Envía a la TV un título o un canal de tu lista",
-      "mobile.b5": "Visita la TV de un amigo con tus fuentes y perfiles (su TV necesita la 1.8.65 o posterior)",
+      "mobile.h2": "WatchBridge Mobile: la app entera, no solo un mando",
+      "mobile.p1": "Funciona por sí sola, con su reproductor y tu lista IPTV. Y si tienes una tele con WatchBridge, le envías lo que estás mirando, con el mismo historial, lista y recomendaciones.",
       "mobile.ios": "<strong>WatchBridge Mobile es para Android.</strong> ¿Tienes iPhone? Todavía no hay app iOS, pero puedes votar en «¿Qué vemos hoy?» desde el navegador, sin instalar nada.",
       "cta.beta_mobile": "Probar en el móvil (Google Play)",
       "cta.download_mobile": "APK para el móvil",
       "mobile.more2": "Todo lo que hace la app móvil",
-      "mobile.vcap": "WatchBridge Mobile en un móvil",
       "price.k": "Precio",
       "price.h2": "Pagas una vez. Sin suscripción.",
       "price.amount": "<sup>€</sup>4,99",
@@ -655,8 +746,66 @@
       "faq.more": "Más respuestas y solución de problemas",
       "req.h2": "Tu TV, tus fuentes, tu idioma.",
       "req.body": "Pruébala gratis 2 días, sin tarjeta. En Google TV se instala desde Google Play; en Fire TV, con el <a href=\"firetv.html\">modo Fire TV</a>.",
+      "faq.q1": "¿WatchBridge incluye películas, series o canales?",
+      "faq.a1": "No. WatchBridge no ofrece ni vende películas, series, canales ni listas. Traes tus fuentes y tu lista IPTV, o abre los títulos en apps que ya tienes.",
+      "faq.q2": "¿Qué es una fuente?",
+      "faq.a2": "WatchBridge pone la pantalla y el reproductor, pero no películas ni series. Una fuente es un servicio que añades tú y que busca enlaces para cada título, igual que tu lista IPTV es la que pone los canales.",
+      "faq.q3": "¿Necesito Real-Debrid?",
+      "faq.a3": "No. Las fuentes que devuelven enlaces directos (HTTP) funcionan sin él. Lo que hoy no se puede reproducir dentro de WatchBridge son los resultados que son torrents. No se incluye ni se vende ninguna cuenta de ese tipo.",
+      "faq.q4": "¿Necesito Nuvio, Stremio u otra app?",
+      "faq.a4": "No si reproduces dentro de WatchBridge con fuentes que añades tú. Si prefieres tu reproductor, abre los títulos en Nuvio, Stremio, Plex, Jellyfin, WuPlay, Wholphin o Arvio, y en SmartTube o TizenTube Cobalt para YouTube en Google TV.",
+      "faq.q5": "¿Funciona en Fire TV?",
+      "faq.a5": "Sí, con el APK y el modo Fire TV, sin root. Abrir una recomendación no es instantáneo como en Google TV: mantienes la tarjeta un par de segundos y confirmas con OK. En Google TV puedes instalarla desde Google Play.",
+      "faq.q6": "¿Hay app para iPhone?",
+      "faq.a6": "Todavía no. WatchBridge Mobile es para Android. Con un iPhone puedes votar en las salas «¿Qué vemos hoy?» desde el navegador, sin instalar nada.",
+      "faq.q7": "¿WatchBridge Mobile funciona sin tele?",
+      "faq.a7": "Sí. Tiene reproductor propio, tu lista IPTV con su guía, eventos deportivos y multiview. Con WatchBridge en una tele, además puedes enviarle títulos, pedirle que grabe e ir de visita a la tele de un amigo.",
+      "faq.q8": "¿Qué listas IPTV funcionan?",
+      "faq.a8": "No se incluye ningún canal ni lista: traes la tuya. WatchBridge acepta un enlace M3U/M3U8, un acceso Xtream Codes (servidor, usuario y contraseña), un portal Stalker (experimental) o un archivo .m3u, y lo muestra como una guía de TV.",
+      "faq.q9": "¿Y si un canal no tiene guía?",
+      "faq.a9": "Puedes asignarle a mano una guía, dejar solo los que la tienen con «Solo con guía» o verlo tal cual: aparece como en directo y sin guía.",
+      "faq.q10": "¿Puedo pasar mi configuración a otra tele?",
+      "faq.a10": "Sí. «Copiar la configuración a otro aparato» enseña un código o QR de un solo uso que lleva tus fuentes, listas IPTV y guías. El historial, Mi lista y los perfiles van con tu cuenta.",
+      "faq.q11": "¿La porra funciona en iPhone?",
+      "faq.a11": "Sí. Los invitados entran desde el navegador, sin instalar nada y sin cuenta.",
+      "faq.q12": "¿Qué pasa con mis datos si voy de visita a otra TV?",
+      "faq.a12": "Tus fuentes, tus listas IPTV con su guía y tus perfiles viajan cifrados a esa TV y se usan solo el tiempo que elijas, de 1 a 24 horas. Mientras dura, esa TV puede mostrar tu historial y tu lista, y lo que veas se guarda en tu cuenta. Al terminar la visita, la TV borra tus datos. <a href=\"privacy.html\">Política de privacidad</a>.",
+      "faq.q13": "¿Por qué pide Accesibilidad en Google TV?",
+      "faq.a13": "Para saber cuándo pulsas una tarjeta de recomendación en la pantalla de inicio y abrir ese título. Durante unos segundos después mira además qué app se pone delante, para que la de una plataforma no tape lo que has pedido. No lee lo que hay dentro de otras apps. <a href=\"privacy.html\">Detalles técnicos en la política de privacidad</a>.",
+      "faq.q14": "¿Cuánto cuesta después de la prueba?",
+      "faq.a14": "4,99 € una vez, sin suscripción. No hay ningún cargo automático: al acabar los 2 días de prueba pagas una vez o dejas de usarla.",
+      "path1.k": "Ver aquí",
+      "path1.t5": "Ponla como reproductor predeterminado y las recomendaciones se ven aquí mismo",
+      "path2.k": "IPTV",
+      "path2.t5": "Trae tu lista M3U, Xtream o Stalker: no se incluyen canales",
+      "path2.note": "Cuatro a la vez requiere una tele que los aguante y un proveedor que permita esas conexiones.",
+      "path3.k": "Google TV",
+      "path3.t5": "Se abre casi al momento y se queda ahí, aunque la app de la plataforma intente ponerse encima",
+      "tog.pool.h": "Porra con amigos",
+      "tog.pool.p": "Créala desde un partido de tus eventos deportivos. Cada uno pronostica el resultado desde su móvil, sin instalar nada, y la clasificación sale en la tele. Sin dinero ni premios.",
+      "tog.pool.l": "Cómo funciona la porra",
+      "tog.pool.r1": "Resultado exacto",
+      "tog.pool.p1": "5 puntos",
+      "tog.pool.r2": "Ganador o empate",
+      "tog.pool.p2": "3 puntos",
+      "tog.pool.r3": "Goles de cada equipo",
+      "tog.pool.p3": "+1 punto",
+      "tog.copy.l": "Cómo copiar tus ajustes",
+      "mobile.c1": "Decide y velo en el móvil o envíalo a la tele",
+      "mobile.c2": "Tu lista IPTV con su guía",
+      "mobile.c3": "Los partidos de hoy en tus canales",
+      "mobile.c4": "Continuar viendo y recomendaciones, sincronizados con la tele",
+      "mobile.c5": "Reproductor propio: cambia de fuente, audio y subtítulos, y sigue viendo en una ventana flotante",
+      "mobile.c6": "Multiview con hasta tres canales",
+      "set.k": "Ajustes",
+      "set.h2": "Ajustes que se entienden",
+      "set.t1": "Busca un ajuste por su nombre",
+      "set.t2": "Lo que más usas, a mano",
+      "set.t3": "Agrupados por lo que quieres hacer: ver aquí, tu IPTV como guía o que Google TV abra tus apps",
+      "set.t4": "Perfiles, visita y lo que se hace en grupo, en un mismo sitio",
+      "set.t5": "Desde ahí copias tus ajustes a otra tele o móvil",
   });
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "53bb5b5a12a24a2bbaf49ec038bedac7"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/help.js?v=c96ec0ef" defer></script></body>
+<script src="/help.js?v=1fdc7f5d" defer></script></body>
 </html>

@@ -23,6 +23,7 @@ function tvrbApplyI18n(es) {
   });
   document.querySelectorAll("img[data-es-src]").forEach(function (i) { i.setAttribute("src", i.getAttribute("data-es-src")); });
   var pre = document.querySelector('link[rel="preload"][as="image"]');
+  if (pre && pre.getAttribute("data-es-href")) pre.setAttribute("href", pre.getAttribute("data-es-href"));
   var hero = document.querySelector(".hero-video video");
   if (pre && hero && hero.getAttribute("poster")) pre.setAttribute("href", hero.getAttribute("poster"));
 }
